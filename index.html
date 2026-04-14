@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAT-E-GEO ZINE — Planet Earth: The Climate Crisis</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000;--purple:#6B2D8B;--green:#5BAD3E;--orange:#F5821F;--cyan:#29C8E0;--white:#fff;--mid-gray:#555;--dark-gray:#222;--card-bg:#1a1a1a;--card-border:#2e2e2e}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--black);color:var(--white);font-size:17px;line-height:1.75}
+.site-header{position:sticky;top:0;z-index:200;background:var(--black);border-bottom:3px solid var(--green);padding:8px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.header-nav{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--mid-gray)}
+.cover{min-height:100vh;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 28px;border-bottom:4px solid var(--green);position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(107,45,139,.18) 0%,transparent 60%),radial-gradient(ellipse at 70% 60%,rgba(41,200,224,.12) 0%,transparent 60%);pointer-events:none}
+.cover-eyebrow{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--mid-gray);margin-bottom:16px;position:relative}
+.cover-title{font-family:'Bangers',cursive;font-size:clamp(38px,7vw,72px);line-height:1.05;letter-spacing:1px;color:var(--white);margin-bottom:8px;position:relative}
+.cover-title .c-planet{color:var(--green)}.cover-title .c-crisis{color:var(--orange)}
+.cover-subtitle{font-size:15px;color:rgba(255,255,255,.55);font-style:italic;margin-bottom:44px;max-width:500px;position:relative}
+.cover-toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;max-width:820px;width:100%;position:relative}
+.toc-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:8px;padding:12px 14px;text-align:left;text-decoration:none;color:var(--white);transition:all .2s;display:block}
+.toc-item:hover{background:rgba(255,255,255,.09);border-color:var(--cyan)}
+.toc-num{font-family:'Bangers',cursive;font-size:12px;letter-spacing:2px;color:var(--cyan);display:block;margin-bottom:4px}
+.toc-name{font-size:13px;font-weight:700;line-height:1.3}
+.article-hero{position:relative;overflow:hidden;border-bottom:4px solid var(--cyan)}
+.article-hero-img{width:100%;height:440px;object-fit:cover;object-position:center;display:block;opacity:.75}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.88) 100%)}
+.hero-photo-credit{position:absolute;bottom:86px;left:20px;font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.42);text-transform:uppercase}
+.hero-content{position:absolute;bottom:0;left:0;right:0;padding:22px 36px 26px}
+.topic-badge{display:inline-block;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--black);background:var(--cyan);padding:4px 12px;border-radius:3px;margin-bottom:10px;font-weight:700}
+.hero h1{font-family:'Bangers',cursive;font-size:clamp(30px,5vw,58px);line-height:1.05;letter-spacing:1px;color:var(--white);margin-bottom:10px;text-shadow:2px 2px 10px rgba(0,0,0,.9)}
+.hero-deck{font-size:14px;color:rgba(255,255,255,.80);max-width:620px;line-height:1.6;font-style:italic}
+.hero-fallback{display:none;width:100%;height:440px;background:linear-gradient(135deg,#0a1628 0%,#1e3d5a 100%);align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(255,255,255,.4);font-size:13px;font-style:italic;text-align:center;padding:20px}
+.intro-strip{background:linear-gradient(135deg,var(--purple) 0%,#3d1660 100%);padding:12px 28px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--cyan)}
+.intro-num{font-family:'Bangers',cursive;font-size:38px;color:rgba(255,255,255,.18);line-height:1;flex-shrink:0}
+.intro-text{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.article-wrap{max-width:860px;margin:0 auto;padding:0 24px 64px}
+.article-section-divider{border:none;border-top:4px solid var(--orange);margin:80px 0 0}
+.key-terms{background:var(--card-bg);border:2px solid var(--purple);border-left:6px solid var(--purple);border-radius:10px;padding:20px 24px;margin:34px 0}
+.key-terms-title{font-family:'Bangers',cursive;font-size:20px;letter-spacing:3px;color:var(--purple);margin-bottom:14px}
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+@media(max-width:560px){.terms-grid{grid-template-columns:1fr}}
+.term-item dt{font-weight:800;color:var(--cyan);font-size:14px;margin-bottom:2px}
+.term-item dd{font-size:14px;color:rgba(255,255,255,.70);line-height:1.5}
+.article-body{color:rgba(255,255,255,.90)}
+.article-body p{margin-bottom:18px;font-size:17px;line-height:1.82}
+.article-body h2{font-family:'Bangers',cursive;font-size:27px;letter-spacing:1px;color:var(--orange);margin:40px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--orange)}
+.article-body ul{margin:0 0 18px 26px;line-height:2.1;color:rgba(255,255,255,.85)}
+.hl-g{color:var(--green);font-weight:800}.hl-c{color:var(--cyan);font-weight:800}.hl-o{color:var(--orange);font-weight:800}
+.photo-block{margin:34px 0;border-radius:10px;overflow:hidden;border:2px solid var(--card-border)}
+.photo-block img{width:100%;display:block;max-height:400px;object-fit:cover}
+.photo-block.infographic img{max-height:none;object-fit:contain;background:#fff;padding:10px}
+.photo-block.contain img{object-fit:contain;background:var(--card-bg)}
+.photo-fallback{display:none;width:100%;min-height:180px;background:var(--card-bg);align-items:center;justify-content:center;flex-direction:column;gap:6px;text-align:center;padding:24px;font-size:13px;color:var(--mid-gray);font-style:italic}
+.photo-caption{background:var(--card-bg);padding:12px 16px;border-top:1px solid var(--card-border)}
+.photo-credit{font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:4px}
+.photo-caption p{font-size:13px;color:rgba(255,255,255,.60);line-height:1.5;margin:0;font-style:italic}
+.think-prompt{background:rgba(41,200,224,.07);border:2px solid var(--cyan);border-radius:7px;padding:14px 18px;margin-top:10px}
+.think-label{font-family:'Bangers',cursive;font-size:15px;letter-spacing:2px;color:var(--cyan);display:block;margin-bottom:5px}
+.think-prompt p{font-size:14px;color:rgba(255,255,255,.78);margin:0;font-style:italic;line-height:1.6}
+.data-box{background:var(--card-bg);border:2px solid var(--green);border-radius:10px;padding:22px 24px;margin:34px 0}
+.data-box-title{font-family:'Bangers',cursive;font-size:19px;letter-spacing:2px;color:var(--green);margin-bottom:3px}
+.data-box-sub{font-size:11px;color:var(--mid-gray);margin-bottom:18px;font-style:italic}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:18px}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid var(--card-border);border-radius:8px;padding:14px 10px;text-align:center}
+.stat-num{font-family:'Bangers',cursive;font-size:34px;line-height:1;display:block;margin-bottom:5px}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.58);line-height:1.4}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bar-lbl{font-size:11px;color:rgba(255,255,255,.68);min-width:138px;text-align:right;font-family:'Oswald',sans-serif}
+.bar-track{flex:1;height:24px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:800;color:var(--black);font-family:'Oswald',sans-serif}
+.pull-quote{border-left:5px solid var(--orange);padding:16px 22px;margin:34px 0;background:rgba(245,130,31,.07);border-radius:0 8px 8px 0}
+.pull-quote blockquote{font-size:18px;font-weight:800;font-style:italic;color:var(--white);line-height:1.5;margin-bottom:7px}
+.pull-quote cite{font-size:11px;color:var(--orange);font-family:'Oswald',sans-serif;letter-spacing:1px;font-style:normal}
+.sol-wrap{margin:34px 0}
+.sol-wrap h2{font-family:'Bangers',cursive;font-size:27px;letter-spacing:1px;color:var(--green);margin-bottom:14px;border-bottom:2px solid var(--green);padding-bottom:7px}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.sol-grid{grid-template-columns:1fr}}
+.sol-card{border-radius:10px;padding:18px}
+.sol-card.global{background:rgba(107,45,139,.14);border:2px solid var(--purple)}
+.sol-card.local{background:rgba(91,173,62,.11);border:2px solid var(--green)}
+.sol-tag{font-family:'Bangers',cursive;font-size:14px;letter-spacing:2px;margin-bottom:9px;display:block}
+.sol-card.global .sol-tag{color:var(--purple)}.sol-card.local .sol-tag{color:var(--green)}
+.sol-card p{font-size:14px;line-height:1.65;color:rgba(255,255,255,.78);margin:0}
+.sources-box{background:var(--card-bg);border:1px solid var(--card-border);border-top:4px solid var(--orange);border-radius:0 0 10px 10px;padding:20px 24px;margin-top:44px}
+.sources-title{font-family:'Bangers',cursive;font-size:19px;letter-spacing:2px;color:var(--orange);margin-bottom:12px}
+.sources-list{list-style:none;padding:0}
+.sources-list li{font-size:12px;color:rgba(255,255,255,.55);padding:5px 0;border-bottom:1px solid var(--card-border);line-height:1.5}
+.sources-list li:last-child{border-bottom:none}
+.sources-list a{color:var(--cyan);text-decoration:none;word-break:break-all}
+.sources-list a:hover{text-decoration:underline}
+.site-footer{background:var(--dark-gray);border-top:3px solid var(--green);text-align:center;padding:28px 20px;margin-top:60px}
+.site-footer p{font-size:12px;color:var(--mid-gray);margin-top:8px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.article-wrap>*{animation:fadeUp .4s ease both}
+.article-wrap>*:nth-child(1){animation-delay:.05s}.article-wrap>*:nth-child(2){animation-delay:.10s}.article-wrap>*:nth-child(3){animation-delay:.15s}
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header class="site-header">
+  <a href="#cover" style="line-height:0;display:block;">
+    <img src="data:image/png;base64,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" alt="NAT-E-GEO ZINE" style="height:50px;width:auto;display:block;">
+  </a>
+  <div class="header-nav">Planet Earth: The Climate Crisis</div>
+</header>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div style="position:relative;margin-bottom:28px;">
+    <img src="data:image/png;base64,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" alt="NAT-E-GEO ZINE" style="height:90px;width:auto;">
+  </div>
+  <div class="cover-eyebrow">Research Edition · 2025</div>
+  <div class="cover-title">
+    <span class="c-planet">Planet Earth:</span><br>
+    <span class="c-crisis">The Climate Crisis</span>
+  </div>
+  <p class="cover-subtitle">Thirteen research articles grounded in scientific evidence — designed for 6th grade independent research at the 1185 Lexile level.</p>
+  <nav class="cover-toc">
+    <a href="#art1"  class="toc-item"><span class="toc-num">TOPIC 01</span><span class="toc-name">The Plastic Ocean Problem</span></a>
+    <a href="#art2"  class="toc-item"><span class="toc-num">TOPIC 02</span><span class="toc-name">Pollution: Factories &amp; Industry (WNY)</span></a>
+    <a href="#art3"  class="toc-item"><span class="toc-num">TOPIC 03</span><span class="toc-name">The Fresh Water Problem</span></a>
+    <a href="#art4"  class="toc-item"><span class="toc-num">TOPIC 04</span><span class="toc-name">Habitat Loss &amp; Extinction</span></a>
+    <a href="#art5"  class="toc-item"><span class="toc-num">TOPIC 05</span><span class="toc-name">Wildfires</span></a>
+    <a href="#art6"  class="toc-item"><span class="toc-num">TOPIC 06</span><span class="toc-name">Oil Spills</span></a>
+    <a href="#art7"  class="toc-item"><span class="toc-num">TOPIC 07</span><span class="toc-name">Burning Fossil Fuels</span></a>
+    <a href="#art8"  class="toc-item"><span class="toc-num">TOPIC 08</span><span class="toc-name">Glaciers Melting</span></a>
+    <a href="#art9"  class="toc-item"><span class="toc-num">TOPIC 09</span><span class="toc-name">Chemical Waste Runoff</span></a>
+    <a href="#art10" class="toc-item"><span class="toc-num">TOPIC 10</span><span class="toc-name">A.I. and Water</span></a>
+    <a href="#art11" class="toc-item"><span class="toc-num">TOPIC 11</span><span class="toc-name">Fracking</span></a>
+    <a href="#art12" class="toc-item"><span class="toc-num">TOPIC 12</span><span class="toc-name">Littering</span></a>
+    <a href="#art13" class="toc-item"><span class="toc-num">TOPIC 13</span><span class="toc-name">Arctic Bacteria &amp; Permafrost</span></a>
+  </nav>
+</div>
+
+<!-- ═══ ARTICLE 1: PLASTIC OCEAN ═══ -->
+<div id="art1">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://assets.theoceancleanup.com/scaled/1200x/app/uploads/2023/05/The_Ocean_Cleanup_Plastic_Pollution_Beach_Honduras.jpg.webp" alt="Plastic pollution on a beach in Honduras"
+       onerror="this.style.display='none';document.getElementById('fb_art1_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: The Ocean Cleanup</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 01 · The Plastic Ocean Problem</div>
+    <h1>The Ocean Is Drowning in Plastic</h1>
+    <p class="hero-deck">Every year, millions of tons of plastic pour into the world's oceans — harming wildlife, polluting our food, and costing billions. Here's what's happening and what we can do.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art1_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>Plastic pollution on a beach in Honduras</span>
+    <span style="font-size:11px">Credit: The Ocean Cleanup</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">01</div><div class="intro-text">Anchor Article · ~25 min read · Sources: NOAA Marine Debris Program · The Ocean Cleanup</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Marine Debris</dt><dd>Any solid material made by people that ends up in the ocean — from plastic bags to old fishing nets.</dd></div><div class="term-item"><dt>Microplastics</dt><dd>Tiny plastic pieces smaller than 5 mm (about a sesame seed) that form when bigger plastics slowly break apart.</dd></div><div class="term-item"><dt>Great Pacific Garbage Patch</dt><dd>A massive swirling zone in the Pacific where currents trap floating plastic — twice the size of Texas.</dd></div><div class="term-item"><dt>Entanglement</dt><dd>When animals get wrapped or trapped in plastic debris like nets or rings, making it impossible to move or breathe.</dd></div><div class="term-item"><dt>Bioaccumulation</dt><dd>When toxic chemicals build up inside an animal's body — getting more concentrated as bigger animals eat smaller, contaminated ones.</dd></div><div class="term-item"><dt>Gyre</dt><dd>A giant circular ocean current that pulls floating plastic toward its center where it collects over time.</dd></div></dl></div>
+<div class="article-body">
+<p>Picture this: you head to the beach for a fun summer day, but instead of sand, the shore is covered in bottle caps, tangled fishing line, and plastic bags. Now imagine that same scene on every beach in the world — and multiply it thousands of times <em>under</em> the water where no one can see it. That's the reality of ocean plastic pollution today, and it's one of the biggest environmental crises our planet has ever faced.</p>
+<p>According to <strong>NOAA</strong>, marine debris is anything solid made by people that ends up in the ocean — dropped on purpose or by accident. While debris can include glass and metal, <span class="hl-c">plastic is by far the biggest problem</span>. Why? Because plastic is cheap, light, and basically never fully goes away. A plastic bottle tossed in the ocean today could still be floating in 450 years.</p>
+<h2>🌊 Where Does Ocean Plastic Come From?</h2>
+<p>You might think someone on a ship is tossing trash overboard — but that's NOT where most ocean plastic comes from. NOAA reports that <span class="hl-g">the majority of marine debris starts on land</span>. Rain sweeps litter from streets into storm drains, drains flow into rivers, and rivers carry plastic all the way to the ocean. The Ocean Cleanup estimates that rivers transport the majority of land-based plastic to sea, which is why cleaning up rivers is one of the most powerful ways to protect our oceans.</p>
+<ul>
+<li><strong style="color:var(--cyan)">Ghost gear</strong> — lost or abandoned fishing nets that keep trapping sea life long after they've been forgotten</li>
+<li><strong style="color:var(--cyan)">Single-use plastics</strong> — straws, bags, cups, and wrappers designed to be used once and thrown away</li>
+<li><strong style="color:var(--cyan)">Nurdles</strong> — tiny plastic manufacturing pellets that spill during shipping and look like fish eggs to hungry seabirds</li>
+<li><strong style="color:var(--cyan)">Synthetic clothing fibers</strong> — washing a polyester shirt sheds thousands of tiny plastic fibers into the water supply</li>
+</ul>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Sea_turtle_entangled_in_a_ghost_net.jpg" alt="A green sea turtle entangled in a ghost net — abandoned fishing gear that continues trapping marine life long after being discarded."
+         onerror="this.style.display='none';document.getElementById('fb_art1_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art1_img1">
+      <span>📷 A green sea turtle entangled in a ghost net — abandoned fishing gear that continues trapping marine life long after being discarded.</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons / CC BY-SA</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons / CC BY-SA</span>
+      <p>A green sea turtle entangled in a ghost net — abandoned fishing gear that continues trapping marine life long after being discarded.</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this photo of a sea turtle entangled in a ghost net. How does this connect to the guiding question: How does the plastic ocean problem affect the natural world? Where do you think this debris originally came from, and how did it reach the ocean?</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 BY THE NUMBERS: PLASTIC IN OUR OCEAN</div>
+    <div class="data-box-sub">Data: NOAA Marine Debris Program · The Ocean Cleanup · Jambeck et al., 2015</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">8M</span><span class="stat-lbl">Metric tons of new plastic enter the ocean every year</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">5.25T</span><span class="stat-lbl">Estimated total pieces of plastic in the ocean right now</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">700+</span><span class="stat-lbl">Marine species known to be hurt by plastic debris</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">450 yrs</span><span class="stat-lbl">How long one plastic bottle takes to break down in the ocean</span></div>
+</div>
+  </div>
+<h2>🗺️ From Rivers to Garbage Patches</h2>
+<p>Once plastic makes it to a river, it begins a long journey. Rivers carry it to the coast, where ocean currents take over. Oceans move in giant circular patterns called <strong>gyres</strong> — like slow-motion whirlpools that pull floating plastic toward the center. The most famous is the <strong>Great Pacific Garbage Patch</strong> between California and Hawaii. It's not a solid island you could walk on — it's more like a plastic soup, from tangled nets near the surface to invisible particles swirling deep below.</p>
+
+  <div class="photo-block ">
+    <img src="https://assets.theoceancleanup.com/scaled/1200x/app/uploads/2019/09/Solving-The-Mystery-of-Missing-Ocean-Plastic.png.webp" alt="The journey of floating ocean plastic from rivers to garbage patches"
+         onerror="this.style.display='none';document.getElementById('fb_art1_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art1_img2">
+      <span>📷 The journey of floating ocean plastic from rivers to garbage patches</span>
+      <span style="font-size:11px">Credit: The Ocean Cleanup</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · The Ocean Cleanup</span>
+      <p>The journey of floating ocean plastic from rivers to garbage patches</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this graphic showing how plastic travels from rivers all the way to ocean garbage patches. How does this connect to the guiding question: How does this crisis affect the natural world AND the economy? Think about all the ecosystems plastic passes through and which communities depend on those places for food and jobs.</p>
+      </div>
+  </div>
+<h2>🔬 The Microplastic Problem</h2>
+<p>Even when you can't see ocean plastic, it's still there. As big plastic pieces get hit by sunlight and waves, they slowly break into smaller pieces called <strong>microplastics</strong> — less than 5 mm, about the size of a sesame seed. These are now found everywhere: in the deepest ocean trenches, in Arctic ice, in rainwater, and even in human blood and lungs.</p>
+<p>For ocean animals, microplastics are a silent danger. When fish, turtles, or seabirds swallow them, plastic fills their stomachs without providing any nutrition — a "full but starving" effect. On top of that, <span class="hl-o">microplastics carry toxic chemicals</span> that disrupt hormones and reproduction. NOAA scientists have found microplastics in the digestive systems of more than 220 marine species.</p>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 WHERE DOES OCEAN PLASTIC COME FROM?</div>
+    <div class="data-box-sub">Source breakdown · NOAA · The Ocean Cleanup · Jambeck et al. 2015</div>
+    <div class="bar-row"><span class="bar-lbl">Mismanaged Waste</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--cyan);min-width:60px">55%</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Littering &amp; Dumping</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--green);min-width:60px">25%</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Fishing Industry</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--orange);min-width:60px">12%</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Industrial Spills</span><div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--purple);min-width:60px">8%</div></div></div>
+
+  </div>
+
+  <div class="photo-block infographic">
+    <img src="https://oceanservice.noaa.gov/hazards/marinedebris/plastics_in_the_ocean_lesstext.jpg" alt="NOAA infographic: Plastics in the Ocean — sources, pathways, and impacts"
+         onerror="this.style.display='none';document.getElementById('fb_art1_img3').style.display='flex';">
+    <div class="photo-fallback" id="fb_art1_img3">
+      <span>📷 NOAA infographic: Plastics in the Ocean — sources, pathways, and impacts</span>
+      <span style="font-size:11px">Credit: NOAA Marine Debris Program</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · NOAA Marine Debris Program</span>
+      <p>NOAA infographic: Plastics in the Ocean — sources, pathways, and impacts</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Study this NOAA infographic carefully. Can you find at least two sources of ocean plastic, two ways it travels to the sea, and two harmful impacts? How does it help answer: What is the cause of this crisis — natural or human-made?</p>
+      </div>
+  </div>
+<h2>👥 How Does This Affect People?</h2>
+<p><span class="hl-c">Microplastics have been found in seafood</span> — fish, shrimp, oysters, and clams. The fishing industry loses billions of dollars every year from damaged equipment and reduced fish populations. Coastal tourism suffers when beaches are covered in trash — just like the beach in Honduras shown at the top of this article. The United Nations estimates plastic pollution costs the global economy <strong>up to $13 billion per year</strong>.</p>
+
+  <div class="pull-quote">
+    <blockquote>"Today, there is no place on Earth immune to this problem. Our ocean and waterways are polluted with a wide variety of marine debris ranging from soda cans and plastic bags to derelict fishing gear and abandoned vessels."</blockquote>
+    <cite>— National Oceanic and Atmospheric Administration (NOAA)</cite>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p><span class="hl-o">Ocean plastic pollution is 100% human-made.</span> Plastic didn't exist until humans invented it in the early 1900s. Before that, there was no plastic problem in the ocean. Everything floating out there right now got there because of human decisions — what we make, how we use it, and how we throw it away. That's actually hopeful — because if humans caused it, humans can also fix it.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>Countries are working on treaties to reduce single-use plastic production. The EU and Kenya have already banned plastic bags and styrofoam. Organizations like The Ocean Cleanup deploy large systems in rivers and oceans to physically remove plastic. Fishing industries are creating better systems to track and recover lost gear.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Say no to single-use plastics — straws, disposable cups, plastic bags. Join a beach or river cleanup in your community. Choose products with less plastic packaging. Wash synthetic clothes in a microfiber-catching laundry bag. Share what you know — sometimes telling one friend is the most powerful first step.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>NOAA: <em>What is Marine Debris?</em> — <a href="https://oceanservice.noaa.gov/facts/marinedebris.html" target="_blank">oceanservice.noaa.gov/facts/marinedebris.html</a></li><li>NOAA Marine Debris Program: <em>Plastic</em> — <a href="https://marinedebris.noaa.gov/what-marine-debris/plastic" target="_blank">marinedebris.noaa.gov</a></li><li>NOAA: <em>A Guide to Plastic in the Ocean</em> — <a href="https://oceanservice.noaa.gov/hazards/marinedebris/plastics-in-the-ocean.html" target="_blank">oceanservice.noaa.gov</a></li><li>The Ocean Cleanup: <em>Ocean Plastic Pollution Explained</em> — <a href="https://theoceancleanup.com/ocean-plastic-pollution-explained/" target="_blank">theoceancleanup.com</a></li><li>Jambeck, J.R. et al. (2015). "Plastic waste inputs from land into the ocean." <em>Science</em>, 347(6223), 768–771.</li></ul></div>
+</div>
+</div>
+<hr class="article-section-divider" id="art2">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://www.epa.gov/sites/default/files/2014-12/buffalo-river-locator-map.png" alt="Location of the Buffalo River Area of Concern in Western New York"
+       onerror="this.style.display='none';document.getElementById('fb_art2_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: U.S. EPA Great Lakes AOC Program</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 02 · Pollution: Factories &amp; Industry</div>
+    <h1>Right in Our Backyard:<br>How Pollution Has Harmed Buffalo, NY</h1>
+    <p class="hero-deck">From a poisoned river to toxic air near busy highways and the Peace Bridge, Western New York has faced serious industrial pollution — and communities are still living with the effects today.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art2_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>Location of the Buffalo River Area of Concern in Western New York</span>
+    <span style="font-size:11px">Credit: U.S. EPA Great Lakes AOC Program</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">02</div><div class="intro-text">Anchor Article · ~25 min read · Sources: EPA · NYSDEC · WGRZ · Citizens Campaign for the Environment</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Area of Concern (AOC)</dt><dd>A location identified by the U.S. and Canadian governments as having serious water pollution that harms the environment and people's health.</dd></div><div class="term-item"><dt>Benzene</dt><dd>A toxic chemical released when burning coal and in diesel exhaust that causes cancer with long-term exposure.</dd></div><div class="term-item"><dt>Contaminated Sediment</dt><dd>Polluted mud sitting at the bottom of rivers, trapping toxic chemicals that harm aquatic life.</dd></div><div class="term-item"><dt>Dissolved Oxygen</dt><dd>The oxygen in water that fish need to breathe. Industrial waste can deplete it — suffocating everything that lives in the water.</dd></div><div class="term-item"><dt>PCBs</dt><dd>Polychlorinated biphenyls — toxic industrial chemicals once used in manufacturing that are now banned but still linger in river sediment.</dd></div><div class="term-item"><dt>Environmental Justice</dt><dd>The principle that everyone deserves to live in a clean environment — pollution burdens often fall heaviest on lower-income communities.</dd></div></dl></div>
+<div class="article-body">
+<p>Buffalo, New York has reinvented itself many times. Once a powerhouse of steel manufacturing and Great Lakes shipping, the city has spent decades recovering from environmental damage left behind by more than a century of heavy industry. Three major pollution challenges still affect Western New York: a contaminated river, toxic air near major highways and border crossings, and industrial accidents that can destroy a local waterway in a single day.</p>
+<h2>🌊 The Buffalo River: A River Almost Lost</h2>
+<p>The Buffalo River runs through the heart of the city before emptying into Lake Erie. For most of the 1900s, it was lined with steel mills, grain elevators, and factories that discharged waste directly into the water. By the 1970s, it was so polluted it was listed as an <strong>Area of Concern (AOC)</strong> — a formal designation under the U.S.–Canada Great Lakes Water Quality Agreement. The EPA and NYSDEC documented serious ongoing problems including <span class="hl-c">contaminated sediment</span> trapping chemicals like PCBs and heavy metals on the riverbed, sewer overflows during heavy rains, hazardous waste sites along the banks, and continuous industrial discharges.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Pollution_of_the_Cuyahoga_River_EPA_1973.jpg" alt="Industrial pollution in a Great Lakes tributary — similar conditions existed in the Buffalo River before cleanup efforts began."
+         onerror="this.style.display='none';document.getElementById('fb_art2_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art2_img1">
+      <span>📷 Industrial pollution in a Great Lakes tributary — similar conditions existed in the Buffalo River before cleanup efforts began.</span>
+      <span style="font-size:11px">Credit: U.S. EPA / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · U.S. EPA / Wikimedia Commons (Public Domain)</span>
+      <p>Industrial pollution in a Great Lakes tributary — similar conditions existed in the Buffalo River before cleanup efforts began.</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this photo of industrial river pollution. How does this connect to the guiding question: How does industrial pollution affect people on Earth? Who lives near rivers like this, and what do they depend on them for?</p>
+      </div>
+  </div>
+<h2>💨 Tonawanda: Breathing Poison Without Knowing It</h2>
+<p>In the early 2000s, residents of Tonawanda — north of Buffalo — began noticing unusually high illness rates. Community members partnered with scientists to test the air, and found <span class="hl-o">benzene</span> at levels far above EPA safe limits. The source was traced to the Tonawanda Coke Corporation — a coal processing plant. After years of community pressure and legal action, the company was found guilty of violating environmental laws and shut down. The case became a landmark: ordinary people proving that corporate air pollution can be stopped when communities demand accountability.</p>
+<h2>🚛 The Peace Bridge, Route 33, and Diesel Exhaust</h2>
+<p>Another invisible threat hangs over some Buffalo neighborhoods: diesel exhaust from thousands of trucks crossing the Peace Bridge between Buffalo and Fort Erie, and heavy traffic on the Route 33 Expressway cutting through residential areas. Diesel engines release nitrogen oxides (NOx) and fine soot particles linked to asthma, heart disease, and lung problems. Research shows communities closest to these corridors — often lower-income neighborhoods — have significantly higher rates of respiratory illness. This is a textbook <strong>environmental justice</strong> issue: people who benefit least from heavy industry bear the most health consequences.</p>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 AIR &amp; WATER POLLUTION — WESTERN NEW YORK</div>
+    <div class="data-box-sub">Sources: EPA Buffalo River AOC · NYSDEC · Tonawanda Community Air Study</div>
+    <div class="bar-row"><span class="bar-lbl">Asthma near expressways</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--cyan);min-width:60px">~2× Higher than average</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Benzene (pre-shutdown)</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--green);min-width:60px">Exceeded EPA safe limits</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Fine particulate PM2.5</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--orange);min-width:60px">Elevated near Route 33</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Fish consumption advisories</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--purple);min-width:60px">Active — Buffalo River fish</div></div></div>
+
+  </div>
+<h2>🐟 Great Lakes Cheese and Ischua Creek: One Facility, One Disaster</h2>
+<p>In the summer of 2024, tens of thousands of fish died in Ischua Creek in Cattaraugus County — traced to the Great Lakes Cheese manufacturing facility. NYSDEC found the plant had been releasing high levels of organic waste, ammonia, and nutrients into the creek, triggering eutrophication: explosive algae growth that sucked all the oxygen from the water, suffocating fish and aquatic life. A public safety advisory warned people to stay away from the creek entirely. NYSDEC imposed <strong>$475,000 in penalties</strong>, demonstrating how quickly one facility's failure can wipe out an entire local ecosystem.</p>
+
+  <div class="pull-quote">
+    <blockquote>"Sources of pollution that caused impairments include contaminated sediment, combined sewer overflows, inactive hazardous waste sites, and other point and non-point discharges."</blockquote>
+    <cite>— U.S. EPA, Buffalo River Area of Concern</cite>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>All three of these crises are <span class="hl-o">entirely human-made</span>. The Buffalo River was contaminated by over a century of industrial decisions about where to dump waste. Tonawanda Coke air pollution happened because a company chose not to control its emissions. The Ischua Creek fish kill happened because a facility failed to manage its discharge. Because humans caused these problems, humans — with the right regulations and enforcement — can also fix them.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>EPA and NYSDEC enforce the Clean Water Act and Clean Air Act, setting limits on what companies can discharge. The Great Lakes Restoration Initiative funds ongoing cleanup of the Buffalo River. International U.S.–Canada agreements protect shared Great Lakes waters. Stricter diesel emission standards for trucks continue to be phased in nationally.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Community groups in neighborhoods like Tonawanda proved that residents can monitor air quality and push for accountability. Citizens can attend public hearings when companies apply for permits. Supporting public transit reduces diesel traffic near schools and homes. Report pollution you observe to your local DEC office — anyone can file an environmental complaint.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>EPA: <em>Buffalo River Area of Concern</em> — <a href="https://www.epa.gov/great-lakes-aocs/buffalo-river-aoc" target="_blank">epa.gov/great-lakes-aocs/buffalo-river-aoc</a></li><li>NYSDEC: <em>Great Lakes Cheese / Ischua Creek</em> — <a href="https://dec.ny.gov/environmental-protection/facilities-in-your-neighborhood/great-lakes-cheese-ischua-creek" target="_blank">dec.ny.gov</a></li><li>WGRZ: <em>Great Lakes Cheese facing $475K in penalties</em> — <a href="https://www.wgrz.com/article/news/local/great-lakes-cheese-facing-475k-in-penaltie-for-ischua-creek-die-off/71-9c4f1360-e380-400b-aeab-447e2f0dfa86" target="_blank">wgrz.com</a></li><li>Citizens Campaign for the Environment — <a href="https://www.citizenscampaign.org" target="_blank">citizenscampaign.org</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art3">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Water_well_in_Africa_%28Darfur%29_by_UNAMID.jpg" alt="A young girl collects water in Darfur — 2 billion people worldwide lack safe drinking water at home"
+       onerror="this.style.display='none';document.getElementById('fb_art3_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: UNAMID / Wikimedia Commons (CC BY-SA)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 03 · The Fresh Water Problem</div>
+    <h1>Running Dry: Earth's<br>Freshwater Is Running Out</h1>
+    <p class="hero-deck">Only a tiny fraction of Earth's water is safe to drink — and climate change is making it even harder to find, keep, and share fairly. Billions of people are already living without enough clean water.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art3_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>A young girl collects water in Darfur — 2 billion people worldwide lack safe drinking water at home</span>
+    <span style="font-size:11px">Credit: UNAMID / Wikimedia Commons (CC BY-SA)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">03</div><div class="intro-text">Anchor Article · ~25 min read · Sources: UNICEF Water Scarcity · USGS Water Science School</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Freshwater</dt><dd>Water with very little salt — found in rivers, lakes, glaciers, and groundwater. Only freshwater is safe for drinking and most farming.</dd></div><div class="term-item"><dt>Water Scarcity</dt><dd>A shortage of fresh water relative to what a community needs to survive, grow food, and stay healthy.</dd></div><div class="term-item"><dt>Aquifer</dt><dd>An underground layer of rock and soil that holds fresh water — like a giant natural sponge. Many communities drink from aquifer wells.</dd></div><div class="term-item"><dt>Arid</dt><dd>Describing very dry environments with little rainfall — deserts and semi-deserts where water is extremely scarce.</dd></div><div class="term-item"><dt>Hydrological Cycle</dt><dd>The natural journey water takes — evaporating from oceans, forming clouds, falling as rain or snow, and flowing back to rivers and seas.</dd></div><div class="term-item"><dt>Megadrought</dt><dd>An extremely long and severe drought lasting decades — the American West is currently experiencing its worst megadrought in 1,200 years.</dd></div></dl></div>
+<div class="article-body">
+<p>Turn on a faucet in most American homes and clean water flows instantly. That simple act puts you in a fortunate minority on a global scale. According to <strong>UNICEF</strong>, approximately <span class="hl-o">2 billion people</span> around the world currently lack access to safe drinking water at home — that's more than one in four people on Earth. And as climate change brings longer droughts, earlier snowmelt, and shifting rainfall patterns, the freshwater crisis is only expected to grow worse.</p>
+<h2>💧 How Little Fresh Water Is There?</h2>
+<p>Earth looks blue from space because about 71% of its surface is ocean. But oceans are saltwater — humans can't drink it or grow most crops with it. Of all Earth's water, only about <span class="hl-g">3% is freshwater</span>. And of that tiny 3%, about 2.5% is locked in glaciers, ice caps, and deep underground — inaccessible for everyday use. That leaves less than 1% of all Earth's water as the accessible freshwater supply shared by every human, animal, and plant on the planet.</p>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 WHERE IS EARTH'S WATER?</div>
+    <div class="data-box-sub">Source: USGS Water Science School · usgs.gov/water-science-school</div>
+    <div class="bar-row"><span class="bar-lbl">Oceans (salt water)</span><div class="bar-track"><div class="bar-fill" style="width:97%;background:var(--cyan);min-width:60px">97.5% — Undrinkable</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Ice Caps &amp; Glaciers</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--green);min-width:60px">1.75% — Frozen, inaccessible</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Deep Groundwater</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--orange);min-width:60px">0.75% — Hard to reach</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Usable Freshwater</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:var(--purple);min-width:60px">~0.3% — ALL of us share this</div></div></div>
+
+  </div>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/94/Water_cycle.png" alt="The natural water cycle — evaporation, precipitation, and groundwater flow — is being disrupted by climate change, threatening water supplies worldwide"
+         onerror="this.style.display='none';document.getElementById('fb_art3_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art3_img1">
+      <span>📷 The natural water cycle — evaporation, precipitation, and groundwater flow — is being disrupted by climate change, threatening water supplies worldwide</span>
+      <span style="font-size:11px">Credit: USGS / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · USGS / Wikimedia Commons (Public Domain)</span>
+      <p>The natural water cycle — evaporation, precipitation, and groundwater flow — is being disrupted by climate change, threatening water supplies worldwide</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this water cycle diagram. How does this connect to the guiding question: How does the freshwater crisis affect people on Earth and the economy? Which parts of the cycle are most vulnerable to disruption by drought or rising temperatures?</p>
+      </div>
+  </div>
+<h2>🌍 Who Doesn't Have Enough Water?</h2>
+<p>Water scarcity is not evenly distributed. Some regions are naturally dry — sub-Saharan Africa, the Middle East, parts of South Asia, and the American Southwest. Others that once had reliable water are now facing shortages as climate change disrupts historical rainfall patterns. UNICEF reports that <span class="hl-c">children are among the most vulnerable</span>. When communities lack safe water, children — especially girls — are often required to walk long distances to collect water from rivers or wells, missing school in the process. Waterborne diseases like cholera, typhoid, and diarrhea — easily prevented with clean water — kill hundreds of thousands of children every year.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Drought_conditions_on_Garlock_fault.jpg" alt="Drought conditions in an arid region — communities around the world face growing water shortages as climate patterns shift"
+         onerror="this.style.display='none';document.getElementById('fb_art3_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art3_img2">
+      <span>📷 Drought conditions in an arid region — communities around the world face growing water shortages as climate patterns shift</span>
+      <span style="font-size:11px">Credit: USGS / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · USGS / Wikimedia Commons (Public Domain)</span>
+      <p>Drought conditions in an arid region — communities around the world face growing water shortages as climate patterns shift</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <blockquote>"Water scarcity affects more than 40 percent of the global population — and this figure is projected to rise. Over 1.7 billion people currently live in river basins where water use exceeds recharge."</blockquote>
+    <cite>— UNICEF, Water Scarcity</cite>
+  </div>
+<h2>🌡️ How Climate Change Makes It Worse</h2>
+<p>The hydrological cycle — water's natural journey from evaporation to rain and back — is being disrupted by rising temperatures. Warmer air holds more moisture, making dry regions even drier while causing heavier storms elsewhere. Snowpack in mountains — which acts like a giant frozen reservoir slowly releasing meltwater through spring and summer — is declining as winters warm. The American West is experiencing a <strong>megadrought</strong>, the worst dry period in over 1,200 years. The Colorado River, supplying water to seven U.S. states and Mexico, has dropped to historically low levels, threatening farms and cities.</p>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 THE GLOBAL WATER CRISIS — BY THE NUMBERS</div>
+    <div class="data-box-sub">Source: UNICEF Water Scarcity · USGS</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">2B</span><span class="stat-lbl">People without safe drinking water at home</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">40%</span><span class="stat-lbl">Of the global population affected by water scarcity</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">70%</span><span class="stat-lbl">Of all freshwater withdrawn globally is used for agriculture</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)"><1%</span><span class="stat-lbl">Of Earth's total water is accessible freshwater for all life</span></div>
+</div>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>The freshwater crisis is <span class="hl-o">both natural and human-made</span>. Some regions have always been dry — that's natural geography. But human-caused climate change is making droughts longer and more intense, shrinking snowpack faster than natural cycles would. At the same time, human overuse — growing water-intensive crops, building cities in deserts, inefficient irrigation — is draining aquifers faster than they can refill. Addressing this crisis requires tackling both the climate and the overuse.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>International organizations fund water infrastructure in underserved communities. Desalination plants convert seawater to freshwater. Water treaties govern shared rivers between countries. Climate agreements aim to slow warming and protect natural water cycles. AI-powered precision irrigation systems dramatically reduce agricultural water waste.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Fix leaky faucets — a single dripping tap wastes thousands of gallons per year. Take shorter showers and turn off water while brushing teeth. Choose water-efficient appliances. Collect rainwater for garden use. Support organizations that build clean water wells in underserved countries.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>UNICEF: <em>Water Scarcity</em> — <a href="https://www.unicef.org/wash/water-scarcity" target="_blank">unicef.org/wash/water-scarcity</a></li><li>UNICEF: <em>Access to Drinking Water</em> — <a href="https://www.unicef.org/wash/drinking-water" target="_blank">unicef.org/wash/drinking-water</a></li><li>USGS: <em>How Much Water Is There on Earth?</em> — <a href="https://www.usgs.gov/water-science-school/science/how-much-water-there-earth" target="_blank">usgs.gov/water-science-school</a></li><li>USGS: <em>The Water Cycle</em> — <a href="https://www.usgs.gov/special-topics/water-science-school/science/water-cycle" target="_blank">usgs.gov</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art4">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/8/8d/Deforestation_in_the_Amazon.jpg" alt="Aerial view of deforestation in the Amazon rainforest"
+       onerror="this.style.display='none';document.getElementById('fb_art4_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: CIFOR / Wikimedia Commons (CC BY-NC-ND)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 04 · Habitat Loss &amp; Extinction</div>
+    <h1>Disappearing Worlds:<br>Habitats Are Vanishing Fast</h1>
+    <p class="hero-deck">Species don't just go extinct from hunting — they disappear when the places they call home are destroyed. Deforestation, glacier melt, and ocean acidification are erasing habitats across the planet.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art4_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>Aerial view of deforestation in the Amazon rainforest</span>
+    <span style="font-size:11px">Credit: CIFOR / Wikimedia Commons (CC BY-NC-ND)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">04</div><div class="intro-text">Anchor Article · ~25 min read · Sources: NASA · WWF · NOAA Ocean Acidification Program</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Biodiversity</dt><dd>The variety of living things in a given area. High biodiversity means a healthy, resilient ecosystem with many species depending on each other.</dd></div><div class="term-item"><dt>Deforestation</dt><dd>The large-scale clearing or removal of forests, usually for farming, logging, or development.</dd></div><div class="term-item"><dt>Ocean Acidification</dt><dd>The process by which oceans become more acidic as they absorb CO2 — threatening shell-building creatures like oysters, clams, and coral.</dd></div><div class="term-item"><dt>Extinction</dt><dd>The complete disappearance of a species from Earth. Once extinct, a species is gone forever — there is no coming back.</dd></div><div class="term-item"><dt>Coral Bleaching</dt><dd>When stressed corals expel the colorful algae living inside them and turn white — if conditions don't improve, the coral dies.</dd></div><div class="term-item"><dt>Keystone Species</dt><dd>A species that plays a critical role holding an entire ecosystem together. When one disappears, the whole ecosystem can collapse.</dd></div></dl></div>
+<div class="article-body">
+<p>A species goes extinct somewhere on Earth roughly every 20 minutes. That's the staggering pace of biodiversity loss happening right now — and it's accelerating. The main driver is habitat loss: when forests are cut down, glaciers melt, and oceans become too acidic, the animals and plants that depend on those environments have nowhere to go.</p>
+<h2>🌳 Deforestation: The Vanishing Forests</h2>
+<p>Tropical rainforests like the Amazon are home to an estimated <span class="hl-g">50% of all plant and animal species on Earth</span> — packed into just 7% of Earth's land. The WWF reports that about 4.7 million hectares of forest are lost every year — an area roughly the size of Costa Rica. The main causes are agricultural expansion (clearing land for cattle and soy farming), logging, and development. NASA satellites track this deforestation in near real-time, showing the Amazon has reached critical levels. When a forest disappears, every species that depended on it is displaced or killed — and many can't adapt fast enough to survive.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Deforestation_in_Haiti_-_cutting_down_trees.jpg" alt="Land cleared of forest — every tree cut removes habitat for hundreds of species of birds, insects, and mammals"
+         onerror="this.style.display='none';document.getElementById('fb_art4_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art4_img1">
+      <span>📷 Land cleared of forest — every tree cut removes habitat for hundreds of species of birds, insects, and mammals</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (CC BY)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (CC BY)</span>
+      <p>Land cleared of forest — every tree cut removes habitat for hundreds of species of birds, insects, and mammals</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this image of deforested land. How does this connect to the guiding question: How does habitat loss affect the natural world? Think about all the different types of animals that lived in this forest — where did they go?</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 HABITAT LOSS — BY THE NUMBERS</div>
+    <div class="data-box-sub">Sources: NASA · WWF · NOAA · IPBES Global Assessment</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">4.7M</span><span class="stat-lbl">Hectares of forest lost globally every year — the size of Costa Rica</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">50%</span><span class="stat-lbl">Of all species live in tropical rainforests</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">30%</span><span class="stat-lbl">Of coral reefs already damaged or destroyed worldwide</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">1M</span><span class="stat-lbl">Species currently threatened with extinction</span></div>
+</div>
+  </div>
+<h2>🧊 Glacier Melt and Polar Habitats</h2>
+<p>Polar bears have become the symbol of climate change for a simple reason: their habitat — sea ice — is literally melting beneath them. Arctic sea ice has declined dramatically over the past 40 years. Polar bears depend on sea ice as a hunting platform for seals; as it shrinks and disappears earlier each spring, they have less time to build the fat reserves they need to survive. But polar bears are just one part of a vast polar ecosystem. When sea ice disappears, so does the algae that grows on it — and with it, the krill, fish, seals, and whales that feed on each level of the food chain.</p>
+<h2>🌊 Ocean Acidification: A Chemically Changing Sea</h2>
+<p>The ocean does us a huge favor: it absorbs about <span class="hl-c">30% of all the CO2 humans release</span> each year — slowing climate change. But that comes at a steep cost to marine life. When CO2 dissolves in seawater, it forms carbonic acid. NOAA reports that ocean pH has dropped 0.1 units since the Industrial Revolution — a 26% increase in acidity. This threatens oysters, clams, sea urchins, and coral, which build their shells from calcium carbonate — a material that dissolves in acid. Coral reefs, supporting about 25% of all ocean species, are bleaching and dying at unprecedented rates.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Bleachedcoral.jpg" alt="Bleached coral reef — ocean acidification and warming waters are causing coral to expel the colorful algae that keep it alive"
+         onerror="this.style.display='none';document.getElementById('fb_art4_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art4_img2">
+      <span>📷 Bleached coral reef — ocean acidification and warming waters are causing coral to expel the colorful algae that keep it alive</span>
+      <span style="font-size:11px">Credit: NOAA / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · NOAA / Wikimedia Commons (Public Domain)</span>
+      <p>Bleached coral reef — ocean acidification and warming waters are causing coral to expel the colorful algae that keep it alive</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this image of bleached coral. How does this connect to the guiding question: How does habitat loss affect the natural world AND the economy? Consider what happens to fishing, tourism, and coastal communities when coral reefs die.</p>
+      </div>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>All three of these habitat crises are <span class="hl-o">primarily human-made</span>. Forests aren't naturally disappearing — they're being deliberately cleared. Ocean acidification is happening because humans are burning fossil fuels and releasing CO2. Glacier melt is accelerating because of human-caused warming. Without human intervention, none of these processes would be happening at anything close to the current speed or scale.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>The Paris Climate Agreement aims to limit warming, slowing ocean acidification and glacier melt. International organizations fund reforestation projects. Marine protected areas restrict fishing near critical coral zones. Satellite monitoring allows scientists and governments to track deforestation in real time and hold violators accountable.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Plant trees in your community — even one tree provides habitat for insects and birds. Reduce your carbon footprint to slow warming and acidification. Choose sustainably sourced wood and paper products certified by the Rainforest Alliance. Learn about and help protect local wetlands and green spaces near your home.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>NASA: <em>A Global Biodiversity Crisis</em> — <a href="https://science.nasa.gov/earth/climate-change/a-global-biodiversity-crisis-how-nasa-satellites-help-track-changes-to-life-on-earth/" target="_blank">science.nasa.gov</a></li><li>WWF: <em>Deforestation and Forest Degradation</em> — <a href="https://www.worldwildlife.org/threats/deforestation-and-forest-degradation" target="_blank">worldwildlife.org</a></li><li>NOAA: <em>What is Ocean Acidification?</em> — <a href="https://oceanacidification.noaa.gov/what-is-ocean-acidification/" target="_blank">oceanacidification.noaa.gov</a></li><li>NASA: <em>Ice Sheets</em> — <a href="https://science.nasa.gov/earth/explore/earth-indicators/ice-sheets/" target="_blank">science.nasa.gov</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art5">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Fire_moves_through_forest.jpg" alt="A wildfire burns through a forest — today's fires are burning larger, hotter, and longer than any in recorded history"
+       onerror="this.style.display='none';document.getElementById('fb_art5_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: Wikimedia Commons (Public Domain)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 05 · Wildfires</div>
+    <h1>Fire Season Has<br>No Off Switch</h1>
+    <p class="hero-deck">Wildfires have always been part of nature — but today's fires are bigger, hotter, and more destructive than anything in recorded history. Climate change is turning fire season into a year-round emergency.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art5_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>A wildfire burns through a forest — today's fires are burning larger, hotter, and longer than any in recorded history</span>
+    <span style="font-size:11px">Credit: Wikimedia Commons (Public Domain)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">05</div><div class="intro-text">Anchor Article · ~25 min read · Sources: USGS Wildland Fire Science · NIFC · NIEHS · EPA</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Wildfire</dt><dd>An uncontrolled fire burning in wildland vegetation — forests, grasslands, shrublands — that can spread rapidly across vast areas.</dd></div><div class="term-item"><dt>Fire Weather</dt><dd>Dangerous atmospheric conditions — low humidity, high temperatures, and strong winds — that make wildfires more likely to start and spread fast.</dd></div><div class="term-item"><dt>PM2.5</dt><dd>Fine particulate matter in wildfire smoke — particles so tiny they penetrate deep into lungs and bloodstream, causing serious health harm.</dd></div><div class="term-item"><dt>Fire Ecology</dt><dd>The science of how fire interacts with ecosystems. Some plants and animals actually evolved to need periodic fires to survive and reproduce.</dd></div><div class="term-item"><dt>Prescribed Burn</dt><dd>A controlled fire set on purpose by trained land managers to reduce dangerous fuel buildup and lower the risk of larger uncontrolled fires.</dd></div><div class="term-item"><dt>Gigafire</dt><dd>A wildfire that burns more than one million acres — a size category that barely existed before 2020 but is now becoming increasingly common.</dd></div></dl></div>
+<div class="article-body">
+<p>In 2020, California had its first-ever "gigafire" — a single wildfire burning more than one million acres. In 2019–2020, wildfires raged across Australia for months, burning an area larger than California and killing or displacing an estimated <span class="hl-o">3 billion animals</span>. These events would once have been considered once-in-a-century catastrophes. Now they're becoming routine.</p>
+<h2>🔥 Why Are Wildfires Getting Worse?</h2>
+<p>Fire needs three things: fuel, heat, and oxygen. In a forest, the "fuel" is all the dry vegetation — dead leaves, branches, grass, and trees. Climate change is supercharging every condition that makes wildfires more destructive. <span class="hl-c">Longer droughts dry vegetation into tinderboxes.</span> Higher temperatures heat fuel to ignition point more quickly. Earlier snowmelt leaves forests dry for more of the year. Decades of fire suppression — aggressively putting out every fire — also allowed a massive buildup of combustible material. Now when fires start, they have far more to burn.</p>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 U.S. WILDFIRE TRENDS</div>
+    <div class="data-box-sub">Sources: National Interagency Fire Center (NIFC) · EPA Climate Indicators · USGS</div>
+    <div class="bar-row"><span class="bar-lbl">Avg. acres/year (1980s)</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--cyan);min-width:60px">~2 million acres</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Avg. acres/year (2010s)</span><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--green);min-width:60px">~6 million acres</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Peak year (2020)</span><div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--orange);min-width:60px">~10 million acres</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Fire season length change</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--purple);min-width:60px">78 days longer than 1970</div></div></div>
+
+  </div>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/OR_WA_BC_Wildfire_Aug_29_Suomi_NPP_VIIRS_mix_%2836957249395%29.jpg" alt="NASA satellite image of massive wildfire smoke plumes from Oregon, Washington, and British Columbia spreading across North America in August 2017"
+         onerror="this.style.display='none';document.getElementById('fb_art5_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art5_img1">
+      <span>📷 NASA satellite image of massive wildfire smoke plumes from Oregon, Washington, and British Columbia spreading across North America in August 2017</span>
+      <span style="font-size:11px">Credit: NASA / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · NASA / Wikimedia Commons (Public Domain)</span>
+      <p>NASA satellite image of massive wildfire smoke plumes from Oregon, Washington, and British Columbia spreading across North America in August 2017</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this NASA satellite image of wildfire smoke spreading across North America. How does this connect to the guiding question: How do wildfires affect people on Earth? Consider both people near the fire and those hundreds of miles away breathing the smoke. Who is most vulnerable?</p>
+      </div>
+  </div>
+<h2>🌿 What Wildfires Do to Nature</h2>
+<p>Fire isn't always destructive — many species evolved alongside it and need it to reproduce. Lodgepole pines have cones that only open and release seeds when heated by fire. But today's mega-fires burn too hot and too extensively for ecosystems to recover the same way. Extreme heat sterilizes soil, killing seed banks and microorganisms. Burned hillsides lose the roots that hold soil in place, causing devastating mudslides when rain eventually comes.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/High_Park_fire_near_Poudre_Canyon%2C_Colorado.jpg" alt="A Colorado landscape after the High Park wildfire — burned hillsides lose the root systems that hold soil in place, leading to mudslides when rain follows"
+         onerror="this.style.display='none';document.getElementById('fb_art5_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art5_img2">
+      <span>📷 A Colorado landscape after the High Park wildfire — burned hillsides lose the root systems that hold soil in place, leading to mudslides when rain follows</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (CC BY-SA)</span>
+      <p>A Colorado landscape after the High Park wildfire — burned hillsides lose the root systems that hold soil in place, leading to mudslides when rain follows</p>
+    </div>
+  </div>
+<h2>😷 The Human Cost: Smoke and Health</h2>
+<p>Wildfire smoke contains fine particles (PM2.5) that penetrate deep into lungs and bloodstream. NIEHS research links wildfire smoke to asthma attacks, heart disease, stroke, premature birth, and neurological effects in children. During major fires, air quality in cities hundreds of miles away can drop to hazardous levels for days at a time — affecting millions of people who never even see the flames.</p>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>Wildfires are a <span class="hl-o">mix of both</span> — fire has always existed in nature. But the size, frequency, and intensity of today's fires are far beyond historical norms, and that is primarily driven by human-caused climate change: warming temperatures, longer droughts, and reduced snowpack. Human land management decisions — like a century of fire suppression that allowed fuel buildup — have also played a major role.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>Land managers use prescribed burns to reduce dangerous fuel buildup. Climate action to reduce warming addresses the root cause of longer fire seasons. Improved satellite fire detection helps firefighters respond faster. Building codes in fire-prone areas now require fire-resistant materials and defensible space around structures.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>During smoke events, stay indoors with windows closed and use HEPA air purifiers. Never start campfires in drought or wind conditions. If you live in a fire-prone area, help clear dry vegetation around your home. Report smoke or suspicious fires immediately. Support forest management policies in your community.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>USGS: <em>Wildland Fire Science</em> — <a href="https://www.usgs.gov/programs/science-analytics-and-synthesis/wildland-fire-science" target="_blank">usgs.gov</a></li><li>NIFC: <em>Wildfire Education</em> — <a href="https://www.nifc.gov/fire-information/fire-communication-education/wildfire-education" target="_blank">nifc.gov</a></li><li>NIEHS: <em>Wildfires and Children's Health</em> — <a href="https://www.niehs.nih.gov/research/programs/disaster/resources/wildfires" target="_blank">niehs.nih.gov</a></li><li>EPA: <em>Air Quality and Wildfires</em> — <a href="https://www.epa.gov/air-quality/wildfires-and-smoke" target="_blank">epa.gov/air-quality/wildfires-and-smoke</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art6">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/3/38/Deepwater_Horizon_oil_spill_-_May_24%2C_2010.jpg" alt="NASA satellite image of the Deepwater Horizon oil spill spreading across the Gulf of Mexico, May 24, 2010"
+       onerror="this.style.display='none';document.getElementById('fb_art6_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: NASA / Wikimedia Commons (Public Domain)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 06 · Oil Spills</div>
+    <h1>Black Tide: When Oil<br>Reaches the Ocean</h1>
+    <p class="hero-deck">When oil escapes into the environment — whether from a massive drilling disaster or a leaking pipeline — the damage to marine life, coastal communities, and economies can last for decades.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art6_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>NASA satellite image of the Deepwater Horizon oil spill spreading across the Gulf of Mexico, May 24, 2010</span>
+    <span style="font-size:11px">Credit: NASA / Wikimedia Commons (Public Domain)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">06</div><div class="intro-text">Anchor Article · ~25 min read · Sources: NOAA Office of Response and Restoration</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Crude Oil</dt><dd>Raw petroleum pumped from underground — a thick, dark liquid containing hundreds of chemical compounds, many toxic to living things.</dd></div><div class="term-item"><dt>Oil Sheen</dt><dd>A thin rainbow-colored film of oil floating on water — a visible sign of pollution even from small spills.</dd></div><div class="term-item"><dt>Bioaccumulation</dt><dd>The buildup of toxic chemicals in an animal's body over time — growing more concentrated as bigger animals eat smaller, contaminated ones.</dd></div><div class="term-item"><dt>Dispersant</dt><dd>A chemical sprayed on oil spills to break oil into smaller droplets — helpful for surface cleanup but with controversial effects on deep-water ecosystems.</dd></div><div class="term-item"><dt>Ghost Gear</dt><dd>Lost or abandoned fishing equipment that continues to trap and kill marine life long after being forgotten.</dd></div><div class="term-item"><dt>Ecosystem Recovery</dt><dd>The slow process by which a habitat and its species rebuild after a major disturbance. Oil spill recovery can take decades.</dd></div></dl></div>
+<div class="article-body">
+<p>On April 20, 2010, an explosion on the Deepwater Horizon drilling rig in the Gulf of Mexico triggered the largest offshore oil spill in U.S. history. Over 87 days, approximately <span class="hl-o">134 million gallons of crude oil</span> poured into the Gulf — coating over 1,300 miles of coastline, killing an estimated one million seabirds, 150,000 sea turtles, and devastating the fisheries that 40,000 fishing families depended on. Years later, dolphin populations still hadn't fully recovered.</p>
+<h2>🛢️ Where Do Oil Spills Come From?</h2>
+<p>According to NOAA, oil can spill anywhere it is drilled, transported, or used. The most common causes are accidents involving tankers, barges, pipelines, offshore rigs, and storage facilities. NOAA reports that <span class="hl-c">thousands of oil spills occur in U.S. waters every year</span> — most small, but even minor spills in sensitive environments like wetlands and estuaries can cause lasting damage.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Bird_oiled_3435.jpg" alt="An oil-covered bird — oil mats feathers together, destroying the waterproofing and insulation birds need to survive. Oil spills kill millions of seabirds."
+         onerror="this.style.display='none';document.getElementById('fb_art6_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art6_img1">
+      <span>📷 An oil-covered bird — oil mats feathers together, destroying the waterproofing and insulation birds need to survive. Oil spills kill millions of seabirds.</span>
+      <span style="font-size:11px">Credit: USFWS / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · USFWS / Wikimedia Commons (Public Domain)</span>
+      <p>An oil-covered bird — oil mats feathers together, destroying the waterproofing and insulation birds need to survive. Oil spills kill millions of seabirds.</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this oil-covered bird. How does this connect to the guiding question: How do oil spills affect the natural world? Think about all the different types of animals — birds, fish, marine mammals — that can be harmed by a single spill. What happens to fishing families and coastal communities when a spill closes their beaches and fisheries?</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 MAJOR U.S. OIL SPILLS — BY THE NUMBERS</div>
+    <div class="data-box-sub">Source: NOAA Office of Response and Restoration</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">3M gal</span><span class="stat-lbl">1969 Santa Barbara blowout — sparked the modern environmental movement and Earth Day</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">11M gal</span><span class="stat-lbl">1989 Exxon Valdez — Alaska; oil still persists in beach sediment today</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">134M gal</span><span class="stat-lbl">2010 Deepwater Horizon — largest offshore spill in U.S. history</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">$65B+</span><span class="stat-lbl">Total cleanup and damage costs from Deepwater Horizon alone</span></div>
+</div>
+  </div>
+<h2>🐦 How Oil Harms Wildlife</h2>
+<p>Oil damages marine life in multiple ways. For seabirds like pelicans and puffins, oil mats feathers together, destroying waterproofing and insulation — oiled birds quickly become hypothermic and drown. Fish and shellfish are exposed to toxic chemicals that damage gills and disrupt reproduction. Marine mammals can inhale oil vapors, ingest oil while feeding, or absorb it through their skin. Even after surface oil is cleaned up, toxins persist in sediment and work up the food chain through bioaccumulation — eventually appearing in the seafood people eat.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Oil_spill_from_the_Prestige.jpg" alt="Oil coating a shoreline after a spill — cleanup can take years and cost billions of dollars, while marine ecosystems may take decades to recover"
+         onerror="this.style.display='none';document.getElementById('fb_art6_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art6_img2">
+      <span>📷 Oil coating a shoreline after a spill — cleanup can take years and cost billions of dollars, while marine ecosystems may take decades to recover</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (Public Domain)</span>
+      <p>Oil coating a shoreline after a spill — cleanup can take years and cost billions of dollars, while marine ecosystems may take decades to recover</p>
+    </div>
+  </div>
+<h2>💰 The Economic Toll</h2>
+<p>Oil spills devastate people who depend on healthy oceans. Commercial fisheries close for months or years, eliminating livelihoods of fishing families. Tourism suffers as beaches become off-limits. <span class="hl-o">The Deepwater Horizon cleanup cost over $65 billion</span> — paid by BP, the company responsible. Beyond direct costs, the loss of a healthy ocean ecosystem that makes fishing, tourism, and coastal living possible can take generations to rebuild.</p>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>Oil spills are <span class="hl-o">almost entirely human-made</span>. While some natural oil seepage occurs from the ocean floor, the massive devastating spills that harm coastal communities happen because of human drilling, transportation, and storage operations. Better regulations, improved safety technology, and transitioning away from fossil fuels are the long-term solutions.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>International maritime laws require double-hulled tankers to reduce spill risk. NOAA's Office of Response and Restoration responds to spills 24/7. Pipeline inspection technology has improved dramatically. Legal accountability — fines in the billions — creates powerful incentives for prevention. Transitioning to renewable energy reduces how much oil is drilled and transported.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Properly dispose of used motor oil — never pour it down drains or storm sewers. Support policies that reduce fossil fuel dependence. If you boat or fish, make sure your vessel doesn't leak fuel. Report oil sheens on water to the Coast Guard or your state environmental agency.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>NOAA: <em>Oil Spills — Coastal Pollution Tutorial</em> — <a href="https://oceanservice.noaa.gov/education/tutorial-coastal/oil-spills/os01.html" target="_blank">oceanservice.noaa.gov/education/tutorial-coastal/oil-spills/</a></li><li>NOAA: <em>How Oil Harms Animals and Plants in Marine Environments</em> — <a href="https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/how-oil-harms-animals-and-plants-marine-environments.html" target="_blank">response.restoration.noaa.gov</a></li><li>NOAA: <em>How Can a Spill Affect Your Community?</em> — <a href="https://oceanservice.noaa.gov/education/tutorial-coastal/oil-spills/os05.html" target="_blank">oceanservice.noaa.gov</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art7">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Coal_fired_power_plant_Datteln_2_Crop1.jpg" alt="A coal-fired power plant releases CO2 and other pollutants into the atmosphere — burning fossil fuels is the primary driver of the climate crisis"
+       onerror="this.style.display='none';document.getElementById('fb_art7_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: Arnold Paul / Wikimedia Commons (CC BY-SA)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 07 · Burning Fossil Fuels</div>
+    <h1>Burning the Past,<br>Changing the Future</h1>
+    <p class="hero-deck">Coal, oil, and natural gas powered the modern world — but the carbon dioxide they release when burned is trapping heat in Earth's atmosphere and driving the climate crisis.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art7_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>A coal-fired power plant releases CO2 and other pollutants into the atmosphere — burning fossil fuels is the primary driver of the climate crisis</span>
+    <span style="font-size:11px">Credit: Arnold Paul / Wikimedia Commons (CC BY-SA)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">07</div><div class="intro-text">Anchor Article · ~25 min read · Sources: NASA Climate Change · EPA Greenhouse Gas Data</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Fossil Fuels</dt><dd>Coal, oil, and natural gas — materials formed over millions of years from ancient living things. Burning them releases carbon stored since prehistoric times.</dd></div><div class="term-item"><dt>Greenhouse Effect</dt><dd>The process where gases in Earth's atmosphere trap heat from the sun — essential for life, but dangerous when greenhouse gases build up too much.</dd></div><div class="term-item"><dt>Carbon Dioxide (CO2)</dt><dd>A colorless gas released when fossil fuels burn. It is the primary greenhouse gas driving current climate change.</dd></div><div class="term-item"><dt>Methane (CH4)</dt><dd>A greenhouse gas 80 times more potent than CO2 in the short term — released by natural gas operations, landfills, and livestock.</dd></div><div class="term-item"><dt>Parts Per Million (ppm)</dt><dd>The unit scientists use to measure CO2 in the atmosphere. Higher ppm means more CO2 — and more warming. We've now exceeded 420 ppm.</dd></div><div class="term-item"><dt>Acid Rain</dt><dd>Precipitation made acidic by sulfur dioxide and nitrogen oxides from burning coal and oil — it damages forests, lakes, and fish.</dd></div></dl></div>
+<div class="article-body">
+<p>Every car ride, every light switch, every product you buy — much of modern life is powered by burning fossil fuels. Coal, oil, and natural gas have been the engine of human civilization for over 200 years. But that convenience has come with a hidden cost: every time a fossil fuel burns, it releases carbon dioxide (CO2) — a gas building up in Earth's atmosphere for more than a century, rapidly warming the planet.</p>
+<h2>🌡️ How the Greenhouse Effect Works</h2>
+<p>The sun's energy reaches Earth as visible light, warming the ground and oceans. The warmed Earth then radiates heat back upward. Greenhouse gases in the atmosphere — CO2, methane, water vapor — act like a blanket: they trap some of that outgoing heat and reflect it back. This "greenhouse effect" is completely natural and essential for life. Without it, Earth's average temperature would be about -18°C (0°F). The problem is that burning fossil fuels has dramatically increased CO2 concentration. Before the Industrial Revolution (around 1750), CO2 was approximately <span class="hl-g">280 parts per million (ppm)</span>. According to NASA, it has now surpassed <span class="hl-o">420 ppm</span> — higher than at any point in the past 3 million years.</p>
+
+  <div class="photo-block infographic">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Mauna_Loa_CO2_monthly_mean_concentration.svg" alt="The Keeling Curve — this graph shows the dramatic rise of CO2 in Earth's atmosphere since 1958, tracked at Mauna Loa Observatory in Hawaii"
+         onerror="this.style.display='none';document.getElementById('fb_art7_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art7_img1">
+      <span>📷 The Keeling Curve — this graph shows the dramatic rise of CO2 in Earth's atmosphere since 1958, tracked at Mauna Loa Observatory in Hawaii</span>
+      <span style="font-size:11px">Credit: NOAA / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · NOAA / Wikimedia Commons (Public Domain)</span>
+      <p>The Keeling Curve — this graph shows the dramatic rise of CO2 in Earth's atmosphere since 1958, tracked at Mauna Loa Observatory in Hawaii</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this CO2 graph — the Keeling Curve. How does this data connect to the guiding question: How does burning fossil fuels affect the natural world, people, and the economy? What does the steady upward climb on this graph tell you about the pace of change?</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 CO2 IN EARTH'S ATMOSPHERE OVER TIME</div>
+    <div class="data-box-sub">Source: NASA Climate Change · NOAA Global Monitoring Laboratory</div>
+    <div class="bar-row"><span class="bar-lbl">Year 1750 (pre-industrial)</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--cyan);min-width:60px">280 ppm CO2</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Year 1900</span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--green);min-width:60px">295 ppm CO2</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Year 1960</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--orange);min-width:60px">315 ppm CO2</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Year 2000</span><div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--purple);min-width:60px">370 ppm CO2</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Today (2025)</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--cyan);min-width:60px">420+ ppm — Highest in 3 million years</div></div></div>
+
+  </div>
+
+  <div class="photo-block infographic">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Greenhouse_Effect.svg" alt="The greenhouse effect — greenhouse gases trap heat that would otherwise escape to space, warming Earth's surface. Fossil fuels are amplifying this natural process dangerously"
+         onerror="this.style.display='none';document.getElementById('fb_art7_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art7_img2">
+      <span>📷 The greenhouse effect — greenhouse gases trap heat that would otherwise escape to space, warming Earth's surface. Fossil fuels are amplifying this natural process dangerously</span>
+      <span style="font-size:11px">Credit: NASA / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · NASA / Wikimedia Commons (Public Domain)</span>
+      <p>The greenhouse effect — greenhouse gases trap heat that would otherwise escape to space, warming Earth's surface. Fossil fuels are amplifying this natural process dangerously</p>
+    </div>
+  </div>
+<h2>💨 Other Pollution from Fossil Fuels</h2>
+<p>Beyond CO2, burning fossil fuels releases other dangerous pollutants. <span class="hl-c">Sulfur dioxide</span> from coal mixes with water vapor to form sulfuric acid — creating acid rain that damages forests and kills fish. <span class="hl-c">Nitrogen oxides</span> contribute to smog — the hazy brownish air over cities on hot days — linked to asthma, lung disease, and heart problems. The EPA estimates air pollution from fossil fuels causes tens of thousands of premature deaths in the United States each year.</p>
+
+  <div class="pull-quote">
+    <blockquote>"Human activities are estimated to have caused approximately 1.0°C of global warming above pre-industrial levels. Warming is likely to reach 1.5°C between 2030 and 2052 if it continues to increase at the current rate."</blockquote>
+    <cite>— Intergovernmental Panel on Climate Change (IPCC)</cite>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>This crisis is <span class="hl-o">definitively human-made</span>. The atmosphere naturally contains some CO2 — that's part of the natural greenhouse effect. But the dramatic spike in CO2 since the Industrial Revolution corresponds precisely with when humans began burning fossil fuels at massive scale. This is not a coincidence — it's cause and effect. The scientific consensus on this is overwhelming: 97% of actively publishing climate scientists agree that current warming is primarily caused by human activities.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>The transition to renewable energy — solar, wind, hydropower — replaces fossil fuels without CO2 emissions. Electric vehicles eliminate tailpipe pollution. The Paris Agreement commits nations to reducing emissions. Carbon pricing creates financial incentives for industries to pollute less. Reforestation absorbs existing CO2 from the atmosphere.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Walk, bike, or use public transit instead of driving. Choose energy-efficient appliances and LED lighting. Improve home insulation to reduce heating and cooling needs. Eat less red meat — livestock produce significant methane emissions. Support political leaders and policies that prioritize clean energy transition.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>NASA: <em>The Causes of Climate Change</em> — <a href="https://science.nasa.gov/climate-change/causes/" target="_blank">science.nasa.gov/climate-change/causes/</a></li><li>EPA: <em>Overview of Greenhouse Gases</em> — <a href="https://www.epa.gov/ghgemissions/overview-greenhouse-gases" target="_blank">epa.gov/ghgemissions/overview-greenhouse-gases</a></li><li>EPA: <em>Sources of Greenhouse Gas Emissions</em> — <a href="https://www.epa.gov/ghgemissions/sources-greenhouse-gas-emissions" target="_blank">epa.gov/ghgemissions/sources-greenhouse-gas-emissions</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art8">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Aerial_photograph_of_glaciers_over_Greenland_2.jpg" alt="Aerial view of glaciers over Greenland — the Greenland Ice Sheet is losing 280 billion tons of ice every single year"
+       onerror="this.style.display='none';document.getElementById('fb_art8_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: Wikimedia Commons (CC BY-SA)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 08 · Glaciers Melting</div>
+    <h1>The Big Melt: Earth's<br>Ice Is Disappearing</h1>
+    <p class="hero-deck">Glaciers and ice sheets hold 69% of Earth's fresh water. As temperatures rise, they're melting at rates not seen in thousands of years — raising sea levels and threatening communities worldwide.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art8_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>Aerial view of glaciers over Greenland — the Greenland Ice Sheet is losing 280 billion tons of ice every single year</span>
+    <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">08</div><div class="intro-text">Anchor Article · ~25 min read · Sources: NASA Ice Sheet Indicators · NOAA Climate.gov</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Glacier</dt><dd>A large, slow-moving mass of ice formed from compacted snow over centuries. Glaciers cover about 10% of Earth's land surface.</dd></div><div class="term-item"><dt>Ice Sheet</dt><dd>A massive layer of ice covering land — only two exist today: Greenland and Antarctic. Together they hold enough ice to raise sea level over 65 meters if fully melted.</dd></div><div class="term-item"><dt>Sea Level Rise</dt><dd>The increase in the average level of the world's oceans — caused by melting ice and warm water expanding in volume.</dd></div><div class="term-item"><dt>Albedo</dt><dd>How reflective a surface is. Ice and snow have high albedo — they reflect sunlight. When ice melts and exposes dark ocean, more heat is absorbed, speeding up warming.</dd></div><div class="term-item"><dt>Ice-Albedo Feedback</dt><dd>A self-amplifying cycle: melting ice exposes dark surfaces that absorb more heat, causing more melting, which exposes more dark surfaces — and so on.</dd></div><div class="term-item"><dt>Meltwater</dt><dd>Water released when ice melts. Billions of people downstream depend on glacier meltwater for drinking, farming, and hydropower.</dd></div></dl></div>
+<div class="article-body">
+<p>The Rhône Glacier in Switzerland has been retreating for over 150 years. In summer, local residents drape white fleece blankets over portions of the glacier to slow the melting — a small act of desperation against an enormous global force. Across the planet, from the Himalayas to the Andes to the Alps, glaciers are melting at rates scientists describe as alarming. And unlike many problems that might be fixed in a generation, glacial melt is self-reinforcing: once it reaches certain thresholds, it may be impossible to reverse.</p>
+<h2>📊 What Does the Evidence Show?</h2>
+<p>NASA has been tracking glacier and ice sheet mass using satellites for decades, and the data is unambiguous. The <span class="hl-o">Greenland Ice Sheet is losing mass at an average rate of 280 billion tons per year</span>. The Antarctic Ice Sheet is losing about 150 billion tons per year. Glacier National Park in Montana — once home to 150 named glaciers — had just 26 remaining as of 2020, and those continue to shrink. Global average sea level has risen about 21–24 centimeters since 1880, with the rate accelerating in recent decades.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Grinnell_Glacier_1938.jpg" alt="Grinnell Glacier in Glacier National Park as it appeared in 1938 — the park once had 150 named glaciers; fewer than 30 remain today"
+         onerror="this.style.display='none';document.getElementById('fb_art8_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art8_img1">
+      <span>📷 Grinnell Glacier in Glacier National Park as it appeared in 1938 — the park once had 150 named glaciers; fewer than 30 remain today</span>
+      <span style="font-size:11px">Credit: USGS / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · USGS / Wikimedia Commons (Public Domain)</span>
+      <p>Grinnell Glacier in Glacier National Park as it appeared in 1938 — the park once had 150 named glaciers; fewer than 30 remain today</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this historical photograph of Grinnell Glacier. How does this connect to the guiding question: How does glacial melt affect both the natural world and people? Consider communities downstream that depend on glacier meltwater for drinking water and farming.</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 ICE LOSS AROUND THE WORLD</div>
+    <div class="data-box-sub">Source: NASA Earth Indicators: Ice Sheets · science.nasa.gov/earth/explore/earth-indicators/ice-sheets/</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">280B tons</span><span class="stat-lbl">Lost from Greenland Ice Sheet every year</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">150B tons</span><span class="stat-lbl">Lost from Antarctic Ice Sheet every year</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">26</span><span class="stat-lbl">Glaciers remaining in Glacier National Park (down from 150)</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">+3.6mm</span><span class="stat-lbl">Current annual rate of global sea level rise</span></div>
+</div>
+  </div>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Glacier_National_Park_1_md.jpg" alt="Glacier National Park today — the dramatic retreat of glaciers here mirrors what is happening to ice worldwide, with rising seas threatening coastal communities globally"
+         onerror="this.style.display='none';document.getElementById('fb_art8_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art8_img2">
+      <span>📷 Glacier National Park today — the dramatic retreat of glaciers here mirrors what is happening to ice worldwide, with rising seas threatening coastal communities globally</span>
+      <span style="font-size:11px">Credit: NPS / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · NPS / Wikimedia Commons (Public Domain)</span>
+      <p>Glacier National Park today — the dramatic retreat of glaciers here mirrors what is happening to ice worldwide, with rising seas threatening coastal communities globally</p>
+    </div>
+  </div>
+<h2>🔄 The Ice-Albedo Feedback Loop</h2>
+<p>One of the most troubling aspects of glacial melt is a self-amplifying cycle. Ice and snow are bright white and highly reflective — they bounce sunlight back into space, helping keep Earth cool. This property is called <strong>albedo</strong>. When ice melts and exposes dark ocean water or bare rock, those surfaces absorb far more of the sun's energy. <span class="hl-o">The increased absorption causes more warming, which causes more melt</span>, which exposes more dark surface, which causes more warming — a feedback loop that accelerates itself.</p>
+<h2>💧 Why Fresh Water Supplies Are at Risk</h2>
+<p>Mountain glaciers serve as freshwater reservoirs for billions of people. Rivers fed by glacial meltwater — including major rivers in South Asia, the Andes, and Central Asia — supply drinking water and irrigation to some of Earth's most densely populated regions. As glaciers disappear, these rivers will first flood (from accelerated melt) and then eventually run dry. For communities that have depended on glacier-fed rivers for generations, the disappearance of those glaciers is an existential crisis.</p>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>Glaciers naturally advance and retreat with climate cycles — but the current rate of retreat is <span class="hl-o">far beyond what any natural cycle would produce</span>. NASA data shows the current pace of ice loss corresponds directly with the rise in greenhouse gas emissions from human activity. Without human-caused climate change, today's glaciers would not be melting at anything close to the speed we're observing.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>Reducing greenhouse gas emissions is the only long-term solution — the only way to slow the warming that drives glacial melt. Coastal cities are investing billions in sea walls and flood defenses. NASA satellites continuously monitor ice sheets. Freshwater planning helps regions prepare for a future with less glacial runoff.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Reducing your carbon footprint contributes to slowing the warming that drives glacial melt. Support climate-aware elected officials. Educate others about what ice loss means for sea levels and water supplies. Learn which coastal cities in the U.S. are most at risk from sea level rise.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>NASA: <em>Ice Sheets — Earth Indicators</em> — <a href="https://science.nasa.gov/earth/explore/earth-indicators/ice-sheets/" target="_blank">science.nasa.gov/earth/explore/earth-indicators/ice-sheets/</a></li><li>NASA: <em>Evidence of Climate Change</em> — <a href="https://science.nasa.gov/climate-change/evidence/" target="_blank">science.nasa.gov/climate-change/evidence/</a></li><li>NOAA Climate.gov: <em>Sea Level</em> — <a href="https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level" target="_blank">climate.gov</a></li><li>NASA Sea Level Change: <a href="https://sealevel.nasa.gov" target="_blank">sealevel.nasa.gov</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art9">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Algal_Bloom_in_Lake_Erie_-_2011_%285082498855%29.jpg" alt="Massive algal bloom in Lake Erie — nutrient pollution from farms and cities triggers explosive algae growth that chokes oxygen from the water"
+       onerror="this.style.display='none';document.getElementById('fb_art9_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: NASA / Wikimedia Commons (Public Domain)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 09 · Chemical Waste Runoff</div>
+    <h1>The Invisible Flood:<br>Chemicals Poisoning Our Waterways</h1>
+    <p class="hero-deck">Fertilizers from farms, chemicals from lawns, and waste from factories flow into rivers and lakes every time it rains — triggering algae explosions, oxygen-depleted dead zones, and health risks for people and wildlife.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art9_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>Massive algal bloom in Lake Erie — nutrient pollution from farms and cities triggers explosive algae growth that chokes oxygen from the water</span>
+    <span style="font-size:11px">Credit: NASA / Wikimedia Commons (Public Domain)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">09</div><div class="intro-text">Anchor Article · ~25 min read · Sources: EPA Nutrient Pollution Program · NOAA</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Nutrient Pollution</dt><dd>Overloading waterways with excess nitrogen and phosphorus — primarily from fertilizers and animal waste — that triggers explosive algae growth.</dd></div><div class="term-item"><dt>Algal Bloom</dt><dd>A rapid overgrowth of algae in water, often turning it bright green, red, or blue-green. Some produce toxins dangerous to humans, pets, and animals.</dd></div><div class="term-item"><dt>Hypoxia / Dead Zone</dt><dd>A condition where oxygen levels drop so low that fish and aquatic life suffocate and die. Dead zones form when decaying algae consume all available oxygen.</dd></div><div class="term-item"><dt>Runoff</dt><dd>Water from rain or snowmelt flowing across the land surface, picking up chemicals and pollutants before draining into streams and rivers.</dd></div><div class="term-item"><dt>Eutrophication</dt><dd>The process where a body of water becomes overloaded with nutrients, causing excessive algae growth and oxygen depletion.</dd></div><div class="term-item"><dt>HAB</dt><dd>Harmful Algal Bloom — an algal bloom that produces toxins dangerous to humans, animals, and ecosystems. HABs can contaminate drinking water.</dd></div></dl></div>
+<div class="article-body">
+<p>It begins with rain. Water falls on a farm field treated with fertilizer, on a suburban lawn sprayed with pesticides, or on a parking lot coated with oil and chemical residue. As it flows across the surface — through ditches, storm drains, and creeks — it picks up everything in its path. By the time it reaches a river or lake, it carries a mixture of chemicals that can fundamentally change the ecosystem downstream.</p>
+<h2>🌿 What Happens When Too Many Nutrients Enter the Water?</h2>
+<p>The EPA identifies nutrient pollution — primarily nitrogen and phosphorus — as one of America's most widespread environmental problems. These nutrients come from agricultural fertilizers and animal manure (the largest sources), sewage treatment plants, urban stormwater, and burning fossil fuels (which deposits nitrogen from the air). In the right amounts, nitrogen and phosphorus support balanced aquatic ecosystems. But when excessive quantities wash into a lake or river, <span class="hl-c">they act like a super-fertilizer for algae</span>. Algae populations explode in a "bloom," sometimes turning water bright green overnight. When the massive algae population eventually dies, bacteria decompose it — consuming all dissolved oxygen. Oxygen levels drop so low that fish, crabs, shrimp, and other aquatic creatures suffocate and die. These areas are called <strong>dead zones</strong>.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Muddy_water_in_Iowa.jpg" alt="Sediment-laden runoff flowing from a farm field — carrying fertilizers and chemicals that trigger downstream algal blooms and dead zones"
+         onerror="this.style.display='none';document.getElementById('fb_art9_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art9_img1">
+      <span>📷 Sediment-laden runoff flowing from a farm field — carrying fertilizers and chemicals that trigger downstream algal blooms and dead zones</span>
+      <span style="font-size:11px">Credit: USDA / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · USDA / Wikimedia Commons (Public Domain)</span>
+      <p>Sediment-laden runoff flowing from a farm field — carrying fertilizers and chemicals that trigger downstream algal blooms and dead zones</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this image of sediment-laden runoff flowing from a farm field. How does this connect to the guiding question: How does chemical runoff affect the natural world? Trace the path of a single molecule of fertilizer from this farm field all the way to a dead zone in the Gulf of Mexico.</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 NUTRIENT POLLUTION — BY THE NUMBERS</div>
+    <div class="data-box-sub">Sources: EPA Nutrient Pollution · NOAA · USGS</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">415</span><span class="stat-lbl">Dead zones identified in ocean waters globally</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">8,000 sq mi</span><span class="stat-lbl">Size of Gulf of Mexico Dead Zone at its summer peak</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">$2.2B</span><span class="stat-lbl">Annual cost of nutrient pollution damage to U.S. economy</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">50%</span><span class="stat-lbl">Of U.S. rivers and streams impaired by nutrient pollution</span></div>
+</div>
+  </div>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Hypoxic_Dead_Zone_-_USGS.jpg" alt="Map of the Gulf of Mexico dead zone — the oxygen-depleted area that forms each summer due to nutrient runoff covers an area the size of New Jersey"
+         onerror="this.style.display='none';document.getElementById('fb_art9_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art9_img2">
+      <span>📷 Map of the Gulf of Mexico dead zone — the oxygen-depleted area that forms each summer due to nutrient runoff covers an area the size of New Jersey</span>
+      <span style="font-size:11px">Credit: USGS / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · USGS / Wikimedia Commons (Public Domain)</span>
+      <p>Map of the Gulf of Mexico dead zone — the oxygen-depleted area that forms each summer due to nutrient runoff covers an area the size of New Jersey</p>
+    </div>
+  </div>
+<h2>🚰 Harmful Algal Blooms and Drinking Water</h2>
+<p>Not all algal blooms are the same. Some — involving cyanobacteria (blue-green algae) — produce toxins dangerous to humans, pets, and livestock. <span class="hl-o">These Harmful Algal Blooms (HABs) can contaminate drinking water</span>, causing liver damage and in severe cases death. In 2014, a massive HAB in Lake Erie forced the city of Toledo, Ohio to issue a "do not drink" warning for 400,000 residents for three days. HABs are increasingly common in lakes across New York, Ohio, and the Great Lakes region — places where people swim, fish, and get their drinking water.</p>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>Nutrient pollution is <span class="hl-o">primarily human-made</span>. While some natural nutrient cycling occurs, the scale of modern agricultural runoff, sewage, and stormwater far exceeds what ecosystems can absorb naturally. The dramatic growth of dead zones since the mid-20th century corresponds directly with the expansion of industrial agriculture and chemical fertilizer use.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>EPA's Clean Water Act regulates nutrient discharges from industrial and municipal sources. Agricultural conservation programs help farmers reduce runoff with buffer strips and precision application. Wetland restoration creates natural filters that absorb nutrients before they reach lakes and rivers. International cooperation manages shared waterways like the Great Lakes.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Don't over-fertilize lawns — excess nutrients wash straight into storm drains. Use phosphorus-free lawn products. Pick up pet waste — it's a major source of urban nutrient pollution. Plant native vegetation along stream banks as a natural buffer. Never dump chemicals, fertilizers, or paint down storm drains.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>EPA: <em>Basic Information on Nutrient Pollution</em> — <a href="https://www.epa.gov/nutrientpollution/problem" target="_blank">epa.gov/nutrientpollution/problem</a></li><li>EPA: <em>Effects — Dead Zones and Harmful Algal Blooms</em> — <a href="https://www.epa.gov/nutrientpollution/effects-dead-zones-and-harmful-algal-blooms" target="_blank">epa.gov/nutrientpollution</a></li><li>NOAA: <em>Gulf of Mexico Dead Zone</em> — <a href="https://oceanservice.noaa.gov/hazards/hypoxia/" target="_blank">oceanservice.noaa.gov/hazards/hypoxia/</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art10">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/b/be/CERN_Computer_Centre_-_53325999611.jpg" alt="A large data center — AI systems run on thousands of servers generating enormous heat that requires industrial-scale water cooling systems"
+       onerror="this.style.display='none';document.getElementById('fb_art10_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: Julian Herzog / Wikimedia Commons (CC BY)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 10 · A.I. and Water</div>
+    <h1>The Thirsty Machine:<br>A.I. and Our Water Supply</h1>
+    <p class="hero-deck">Artificial intelligence is transforming our world — but the massive data centers that run AI consume enormous amounts of water for cooling. At the same time, scientists are using AI to protect water like never before.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art10_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>A large data center — AI systems run on thousands of servers generating enormous heat that requires industrial-scale water cooling systems</span>
+    <span style="font-size:11px">Credit: Julian Herzog / Wikimedia Commons (CC BY)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">10</div><div class="intro-text">Anchor Article · ~25 min read · Sources: UNESCO AI &amp; Water Management · Environmental Research</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Data Center</dt><dd>A large facility housing thousands of computer servers that store and process information. They run 24/7 and generate enormous heat requiring water for cooling.</dd></div><div class="term-item"><dt>Evaporative Cooling</dt><dd>A cooling method where water is evaporated to lower temperatures — the same principle as sweating. Data centers use large volumes of water this way.</dd></div><div class="term-item"><dt>AI Water Management</dt><dd>Using machine learning algorithms to analyze water systems, predict shortages, optimize irrigation, and detect leaks in real time.</dd></div><div class="term-item"><dt>Water Footprint</dt><dd>The total amount of fresh water used to produce a product or service — including the water used to power and cool the computers running AI.</dd></div><div class="term-item"><dt>Trade-Off</dt><dd>A situation where a technology or decision has both benefits and costs — and you must weigh them against each other to make a good choice.</dd></div><div class="term-item"><dt>Precision Irrigation</dt><dd>An AI-powered system that delivers exactly the right amount of water to each part of a field based on real-time soil and weather data.</dd></div></dl></div>
+<div class="article-body">
+<p>When you ask an AI chatbot a question, it feels like magic — instant, effortless knowledge. But behind every AI response is a massive physical infrastructure: warehouses full of computer servers, consuming electricity around the clock, generating so much heat they require industrial-scale cooling systems. And those cooling systems need water. <span class="hl-o">A lot of water.</span></p>
+<p>UNESCO notes that AI systems consume water, energy, land, and minerals across their entire lifecycle. Research suggests that a single complex AI query — like generating a long essay — can require the equivalent of a 16-ounce bottle of water just for cooling. As AI use expands exponentially, the collective water footprint of the technology sector is becoming a serious concern, especially in regions already facing water stress.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/CERN_Computer_Centre_-_53325999611.jpg" alt="A large data center — AI systems run on thousands of servers generating enormous heat that requires industrial-scale water cooling systems"
+         onerror="this.style.display='none';document.getElementById('fb_art10_hero').style.display='flex';">
+    <div class="photo-fallback" id="fb_art10_hero">
+      <span>📷 A large data center — AI systems run on thousands of servers generating enormous heat that requires industrial-scale water cooling systems</span>
+      <span style="font-size:11px">Credit: Julian Herzog / Wikimedia Commons (CC BY)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Julian Herzog / Wikimedia Commons (CC BY)</span>
+      <p>A large data center — AI systems run on thousands of servers generating enormous heat that requires industrial-scale water cooling systems</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this image of a data center full of computer servers. How does this connect to the guiding question: How does AI's water use affect people and the economy? Is AI a problem for water — or could it also be part of the solution? What do you think the trade-off is?</p>
+      </div>
+  </div>
+<h2>🏭 How Much Water Do Data Centers Use?</h2>
+<p>Major technology companies operate hundreds of data centers globally. In 2022, <span class="hl-c">Microsoft reported its data centers consumed approximately 1.7 billion gallons of water</span> — enough to fill over 2,500 Olympic swimming pools. Google reported approximately 5.6 billion gallons. As AI computing demands increase, these figures are projected to grow substantially. Many data centers are built where land is cheap — but those areas are often already water-stressed, creating competition for a scarce resource.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Cooling_Towers_of_Nuclear_Power_Plant_Cattenom.jpg" alt="Cooling towers release water vapor — large facilities require enormous amounts of water just to keep their systems from overheating"
+         onerror="this.style.display='none';document.getElementById('fb_art10_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art10_img1">
+      <span>📷 Cooling towers release water vapor — large facilities require enormous amounts of water just to keep their systems from overheating</span>
+      <span style="font-size:11px">Credit: Stefan Kühn / Wikimedia Commons (CC BY-SA)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Stefan Kühn / Wikimedia Commons (CC BY-SA)</span>
+      <p>Cooling towers release water vapor — large facilities require enormous amounts of water just to keep their systems from overheating</p>
+    </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 AI AND WATER — THE TRADE-OFFS</div>
+    <div class="data-box-sub">Sources: UNESCO · Microsoft Environmental Sustainability Report · Research literature</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">1.7B gal</span><span class="stat-lbl">Water consumed by Microsoft data centers in 2022</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">~16 oz</span><span class="stat-lbl">Estimated water equivalent per complex AI query for cooling</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">25%</span><span class="stat-lbl">Reduction in pipe water loss from AI leak-detection systems</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">30%</span><span class="stat-lbl">Reduction in agricultural water use from AI precision irrigation</span></div>
+</div>
+  </div>
+<h2>🌊 But AI Is Also a Tool for Saving Water</h2>
+<p>The same technology that consumes water can also protect it. UNESCO highlights numerous AI applications for water management that could dramatically improve how humans use this precious resource. AI algorithms analyze satellite imagery to identify illegal dumping in rivers. Machine learning systems monitor water distribution networks in real time, detecting leaks that might go unnoticed for months. In agriculture — which uses <span class="hl-g">roughly 70% of all freshwater withdrawn globally</span> — AI-powered precision irrigation delivers exactly the right amount of water to each field section based on real-time data, reducing overall water use by up to 30%.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Center-pivot_irrigation.jpg" alt="Center pivot irrigation — AI-powered precision systems can optimize water delivery to crops, reducing agricultural water use by up to 30%"
+         onerror="this.style.display='none';document.getElementById('fb_art10_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art10_img2">
+      <span>📷 Center pivot irrigation — AI-powered precision systems can optimize water delivery to crops, reducing agricultural water use by up to 30%</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (CC BY-SA)</span>
+      <p>Center pivot irrigation — AI-powered precision systems can optimize water delivery to crops, reducing agricultural water use by up to 30%</p>
+    </div>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>This challenge is <span class="hl-o">entirely human-made</span> — AI didn't exist until humans created it, and the water it consumes is a direct result of decisions about how to build and power these systems. But this is also a situation with genuine trade-offs: AI has the potential to be part of the solution to water scarcity, even while it contributes to water demand. The key question is whether we design and use AI responsibly, with its environmental footprint in mind.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>Tech companies are investing in more water-efficient cooling technologies, including air cooling and immersion cooling in non-water liquids. Locating data centers in cold climates reduces cooling needs. Regulations requiring water-use disclosure for data centers are being developed. Powering data centers with renewable energy reduces heat waste that drives cooling demand.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Be mindful of using AI for trivial tasks — each query has a real resource cost. Support tech companies with strong environmental sustainability commitments. Learn about the full environmental footprint of technologies you use every day. Use AI tools designed for water conservation — apps that help track home water use and suggest reductions.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>UNESCO: <em>Applications of AI for Water Management</em> — <a href="https://www.unesco.org/en/articles/applications-artificial-intelligence-water-management" target="_blank">unesco.org</a></li><li>UNESCO: <em>AI Ethics and Environmental Impact</em> — <a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics" target="_blank">unesco.org</a></li><li>Li, P. et al. (2023). "Making AI Less Thirsty." <em>arXiv</em> preprint.</li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art11">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://www.epa.gov/sites/default/files/2016-12/water_cycle_final_assessment.png" alt="EPA diagram of the hydraulic fracturing water cycle — from sourcing millions of gallons of water, to injection, to managing contaminated flowback"
+       onerror="this.style.display='none';document.getElementById('fb_art11_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: U.S. EPA</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 11 · Fracking</div>
+    <h1>Cracking the Earth:<br>How Fracking Works</h1>
+    <p class="hero-deck">Hydraulic fracturing — "fracking" — transformed U.S. energy production. But the process injects millions of gallons of chemically treated water underground, raising serious questions about drinking water safety.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art11_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>EPA diagram of the hydraulic fracturing water cycle — from sourcing millions of gallons of water, to injection, to managing contaminated flowback</span>
+    <span style="font-size:11px">Credit: U.S. EPA</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">11</div><div class="intro-text">Anchor Article · ~25 min read · Sources: EPA Hydraulic Fracturing Study · U.S. DOE</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Hydraulic Fracturing</dt><dd>A drilling technique that pumps millions of gallons of water, sand, and chemicals deep underground at high pressure to crack rock and release trapped natural gas or oil.</dd></div><div class="term-item"><dt>Shale</dt><dd>A type of fine-grained rock that often contains trapped natural gas and oil. Fracking specifically targets shale formations deep underground.</dd></div><div class="term-item"><dt>Flowback Water</dt><dd>Contaminated water that returns to the surface after fracking — containing injected chemicals plus naturally occurring radioactive materials from the rock.</dd></div><div class="term-item"><dt>Aquifer</dt><dd>An underground layer of rock and soil that holds groundwater. Many communities depend on wells that draw from aquifers for drinking water.</dd></div><div class="term-item"><dt>Wastewater Injection</dt><dd>Disposal of fracking flowback water by injecting it deep underground — a process linked to increased earthquake activity in some areas.</dd></div><div class="term-item"><dt>Fracking Fluid</dt><dd>The mixture pumped into a fracking well — about 90% water, 9% sand, and 1% chemicals. Some chemicals are harmful if they reach drinking water.</dd></div></dl></div>
+<div class="article-body">
+<p>In the early 2000s, a technological revolution swept U.S. energy production. Hydraulic fracturing — fracking — combined with horizontal drilling to unlock vast reserves of natural gas and oil trapped in deep rock formations. Within a decade, the United States went from being a major energy importer to the world's largest natural gas producer. The economic impact was enormous. But so were the questions about what the process does to nearby land, air, and water.</p>
+<h2>⛏️ How Does Fracking Work?</h2>
+<p>The process begins with drilling a well down thousands of feet until it reaches a shale rock formation. The well then turns horizontally, extending through the rock for a mile or more. A mixture of water (about 90%), sand (about 9%), and chemicals (about 1%) is pumped in at extremely high pressure — <span class="hl-c">literally fracturing the rock</span>. The sand props open these cracks, and natural gas or oil flows out through the well to the surface. A single fracking well can use between 1.5 million and 16 million gallons of water.</p>
+
+  <div class="photo-block infographic">
+    <img src="https://www.epa.gov/sites/default/files/2016-12/water_cycle_final_assessment.png" alt="EPA diagram of the hydraulic fracturing water cycle — from sourcing millions of gallons of water, to injection, to managing contaminated flowback"
+         onerror="this.style.display='none';document.getElementById('fb_art11_hero').style.display='flex';">
+    <div class="photo-fallback" id="fb_art11_hero">
+      <span>📷 EPA diagram of the hydraulic fracturing water cycle — from sourcing millions of gallons of water, to injection, to managing contaminated flowback</span>
+      <span style="font-size:11px">Credit: U.S. EPA</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · U.S. EPA</span>
+      <p>EPA diagram of the hydraulic fracturing water cycle — from sourcing millions of gallons of water, to injection, to managing contaminated flowback</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Study this EPA diagram of the fracking water cycle. How does this connect to the guiding question: How does fracking affect the natural world and people? What could happen if chemicals from fracking reached a community's drinking water well?</p>
+      </div>
+  </div>
+<h2>🚰 What Are the Water Quality Concerns?</h2>
+<p>The central question about fracking and water safety is whether the process can contaminate drinking water aquifers. The EPA concluded that <span class="hl-o">hydraulic fracturing can impact drinking water resources under some circumstances</span> — including spills of fracking fluids, faulty well casings that allow chemicals to migrate upward, and improper disposal of wastewater. There have been documented cases of people near fracking operations reporting changes in the color, smell, or flammability of their tap water.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/Hydraulic_fracturing_in_Wyodak.jpg" alt="A hydraulic fracturing (fracking) operation — drilling rigs inject millions of gallons of chemically treated water underground at extreme pressure to crack rock and release gas"
+         onerror="this.style.display='none';document.getElementById('fb_art11_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art11_img1">
+      <span>📷 A hydraulic fracturing (fracking) operation — drilling rigs inject millions of gallons of chemically treated water underground at extreme pressure to crack rock and release gas</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (Public Domain)</span>
+      <p>A hydraulic fracturing (fracking) operation — drilling rigs inject millions of gallons of chemically treated water underground at extreme pressure to crack rock and release gas</p>
+    </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 FRACKING AND WATER — BY THE NUMBERS</div>
+    <div class="data-box-sub">Source: EPA Hydraulic Fracturing Study</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">1.5–16M gal</span><span class="stat-lbl">Water used per fracking well</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">1,000+</span><span class="stat-lbl">Different chemicals used in fracking fluids</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">150,000+</span><span class="stat-lbl">Active fracking wells in the United States</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">40%</span><span class="stat-lbl">Of flowback water recycled — the rest must be disposed</span></div>
+</div>
+  </div>
+<h2>🏔️ Air Quality and Earthquake Risks</h2>
+<p>Water isn't the only concern. Fracking operations release methane — a potent greenhouse gas — through equipment leaks and "flaring" (burning off excess gas). In areas where fracking wastewater is disposed of by injecting it deep underground, some regions have seen dramatically increased earthquake rates. Oklahoma, historically a low-seismic state, saw a major spike in earthquakes after large-scale wastewater injection began in the 2010s.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Flaring_in_the_Bakken.jpg" alt="Gas flaring at a fracking site in the Bakken formation — burning off excess natural gas releases methane and other pollutants into the atmosphere"
+         onerror="this.style.display='none';document.getElementById('fb_art11_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art11_img2">
+      <span>📷 Gas flaring at a fracking site in the Bakken formation — burning off excess natural gas releases methane and other pollutants into the atmosphere</span>
+      <span style="font-size:11px">Credit: Tim Evanson / Wikimedia Commons (CC BY-SA)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Tim Evanson / Wikimedia Commons (CC BY-SA)</span>
+      <p>Gas flaring at a fracking site in the Bakken formation — burning off excess natural gas releases methane and other pollutants into the atmosphere</p>
+    </div>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>Fracking is <span class="hl-o">entirely human-made</span> — it's a drilling technique invented and deployed by the energy industry. The risks it poses to water quality, air quality, and seismic activity are all consequences of human engineering decisions. Whether those risks are acceptable — and how to regulate them — is an ongoing policy debate.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>EPA and state agencies regulate fracking, requiring permits, well casing standards, and wastewater management plans. New York State has banned fracking due to environmental concerns. Transitioning the energy grid to renewables would eventually eliminate the need for fracking. Stronger methane capture regulations reduce its climate impact.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Stay informed about fracking proposals in your area and attend public comment meetings. If you live near a fracking operation, have your well water independently tested. Reducing household energy consumption decreases demand for natural gas. Support politicians and policies that prioritize clean energy development.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>EPA: <em>Questions and Answers About EPA's Hydraulic Fracturing Drinking Water Assessment</em> — <a href="https://www.epa.gov/hfstudy/questions-and-answers-about-epas-hydraulic-fracturing-drinking-water-assessment" target="_blank">epa.gov/hfstudy</a></li><li>EPA: <em>The Hydraulic Fracturing Water Cycle</em> — <a href="https://www.epa.gov/hfstudy/hydraulic-fracturing-water-cycle" target="_blank">epa.gov/hfstudy/hydraulic-fracturing-water-cycle</a></li><li>U.S. DOE: <em>Shale Gas Research</em> — <a href="https://www.energy.gov/fe/science-innovation/oil-gas-research/shale-gas-research" target="_blank">energy.gov</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art12">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Manila_-_Baseco_beach_-_3791.jpg" alt="A beach covered in litter and plastic waste — a crisis that begins with individual choices on land and ends in the ocean"
+       onerror="this.style.display='none';document.getElementById('fb_art12_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: Wikimedia Commons (CC BY-SA)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 12 · Littering</div>
+    <h1>From the Sidewalk<br>to the Sea</h1>
+    <p class="hero-deck">A candy wrapper dropped on a sidewalk might seem harmless. But follow it through a rainstorm, down a storm drain, into a river, and out to the ocean — and you'll understand why littering is far bigger than it looks.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art12_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>A beach covered in litter and plastic waste — a crisis that begins with individual choices on land and ends in the ocean</span>
+    <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">12</div><div class="intro-text">Anchor Article · ~25 min read · Sources: NOAA Marine Debris Program · NOAA TRASH TALK</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Litter</dt><dd>Any waste material improperly discarded in the environment instead of a trash or recycling container.</dd></div><div class="term-item"><dt>Storm Drain</dt><dd>An opening in a curb or sidewalk that channels rainwater — and unfortunately, litter — directly into waterways with no filtration.</dd></div><div class="term-item"><dt>Land-Based Marine Debris</dt><dd>Trash originating on land that reaches the ocean through waterways, wind, or flooding. Up to 80% of ocean plastic started as litter on land.</dd></div><div class="term-item"><dt>Persistence</dt><dd>How long a material lasts in the environment without breaking down. Plastic bags last 20 years; plastic bottles 450 years; glass over 1 million years.</dd></div><div class="term-item"><dt>Microplastic</dt><dd>Tiny plastic fragments formed as larger litter breaks down — now found in oceans, rivers, drinking water, and even human bodies.</dd></div><div class="term-item"><dt>Environmental Justice</dt><dd>The principle that all communities deserve equal protection from environmental hazards — heavily littered areas are often lower-income neighborhoods.</dd></div></dl></div>
+<div class="article-body">
+<p>The United States generates over 250 million tons of trash each year. Most is properly collected and disposed of — but a significant amount ends up where it doesn't belong: on roadsides, in parks, on beaches, and in waterways. <span class="hl-c">NOAA reports that the majority of ocean marine debris originates on land</span> — dropped carelessly, blown from garbage trucks, or washed from streets during rain.</p>
+<h2>🌧️ The Journey from Sidewalk to Sea</h2>
+<p>Litter's journey to the ocean often begins with something mundane: a plastic bag carried by the wind, a fast-food cup left on a curb, a cigarette butt flicked onto the ground. When rain falls, water flowing across streets and parking lots picks up this material and carries it toward the nearest storm drain. In most cities, storm drains flow directly into local waterways without any filtration. From a creek, material travels to a river — and from a river, to the sea. NOAA's TRASH TALK educational series emphasizes that reducing littering on land is one of the most direct ways to reduce ocean plastic pollution.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Litter_in_the_street.jpg" alt="Litter on a street — every piece of trash not properly disposed of can travel through storm drains, into rivers, and out to the ocean"
+         onerror="this.style.display='none';document.getElementById('fb_art12_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art12_img1">
+      <span>📷 Litter on a street — every piece of trash not properly disposed of can travel through storm drains, into rivers, and out to the ocean</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (CC BY-SA)</span>
+      <p>Litter on a street — every piece of trash not properly disposed of can travel through storm drains, into rivers, and out to the ocean</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this image of litter on a street. How does this connect to the guiding question: How does littering affect the natural world? Trace the path of just one piece of litter from this street all the way to the ocean — what ecosystems and animals does it pass through along the way?</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 HOW LONG DOES LITTER LAST IN THE ENVIRONMENT?</div>
+    <div class="data-box-sub">Source: NOAA Marine Debris Program · National Geographic</div>
+    <div class="bar-row"><span class="bar-lbl">Cigarette butt</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--cyan);min-width:60px">1–5 years</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Plastic bag</span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--green);min-width:60px">10–20 years</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Foam cup</span><div class="bar-track"><div class="bar-fill" style="width:11%;background:var(--orange);min-width:60px">50 years</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Aluminum can</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--purple);min-width:60px">80–200 years</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Plastic bottle</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--cyan);min-width:60px">450 years</div></div></div>
+<div class="bar-row"><span class="bar-lbl">Glass bottle</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--green);min-width:60px">1,000,000+ years</div></div></div>
+
+  </div>
+<h2>🐾 Who Does Littering Hurt?</h2>
+<p>The impact of littering extends far beyond aesthetics. <span class="hl-o">Wildlife encounters litter constantly</span>: birds build nests with plastic and feed it to their chicks; deer and raccoons get their heads caught in six-pack rings; fish ingest cigarette butts — the most common form of litter globally. Litter on roadsides increases wildfire risk. Clogged storm drains contribute to flooding. The economic cost of litter cleanup in the United States exceeds $11 billion annually. Research consistently shows littering disproportionately affects lower-income communities — a recognized environmental justice concern.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Marine_debris_on_Hawaiian_shoreline.jpg" alt="Marine debris on a Hawaiian shoreline — most of this trash started as litter on land and was carried to sea by rivers and currents"
+         onerror="this.style.display='none';document.getElementById('fb_art12_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art12_img2">
+      <span>📷 Marine debris on a Hawaiian shoreline — most of this trash started as litter on land and was carried to sea by rivers and currents</span>
+      <span style="font-size:11px">Credit: NOAA / Wikimedia Commons (Public Domain)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · NOAA / Wikimedia Commons (Public Domain)</span>
+      <p>Marine debris on a Hawaiian shoreline — most of this trash started as litter on land and was carried to sea by rivers and currents</p>
+    </div>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>Littering is <span class="hl-o">100% human-made</span>. Trash doesn't appear in nature on its own — it gets there because people choose not to properly dispose of it, or because waste management systems fail. The good news: littering is one of the most directly fixable environmental problems. It requires no new technology, no international treaties, and no major policy changes. It mostly just requires individual choices and community investment in proper waste management.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>Littering laws with meaningful fines exist in most U.S. states — enforcement matters. Extended producer responsibility policies hold manufacturers accountable for recycling their packaging. Deposit-refund systems for bottles and cans dramatically reduce litter of those items. International marine debris cleanup programs remove existing litter from the ocean.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Simply don't litter — and gently speak up when you see others about to. Participate in community cleanup events. Pick up litter you see even if you didn't drop it — every piece removed is one less that reaches the ocean. Properly secure trash can lids so wind doesn't scatter garbage. Reduce use of single-use items most likely to become litter.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>NOAA: <em>What is Marine Debris?</em> — <a href="https://oceanservice.noaa.gov/facts/marinedebris.html" target="_blank">oceanservice.noaa.gov/facts/marinedebris.html</a></li><li>NOAA: <em>Land-Based Marine Debris</em> — <a href="https://marinedebris.noaa.gov/learn/pollution-sources/land-based-sources" target="_blank">marinedebris.noaa.gov</a></li><li>NOAA: <em>TRASH TALK: Where Does Marine Debris Come From?</em> — <a href="http://oceantoday.noaa.gov/trashtalk_specialfeature/" target="_blank">oceantoday.noaa.gov</a></li><li>NOAA Coastal Tutorial: <em>Marine Debris</em> — <a href="https://oceanservice.noaa.gov/education/tutorial-coastal/marine-debris/md01.html" target="_blank">oceanservice.noaa.gov</a></li></ul></div>
+</div>
+
+
+<hr class="article-section-divider" id="art13">
+
+<div class="article-hero">
+  <img class="article-hero-img" src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Thermokarst-lake-Siberia.jpg" alt="A thermokarst lake in Siberia — formed when permafrost thaws and the ground collapses, releasing ancient organic matter that has been frozen for thousands of years"
+       onerror="this.style.display='none';document.getElementById('fb_art13_hero').style.display='flex';">
+  <div class="hero-overlay"></div>
+  <div class="hero-photo-credit">Photo: Wikimedia Commons (CC BY-SA)</div>
+  <div class="hero-content">
+    <div class="topic-badge">Topic 13 · Arctic Bacteria &amp; Thawing Permafrost</div>
+    <h1>Frozen in Time:<br>Ancient Microbes Waking Up</h1>
+    <p class="hero-deck">Beneath the Arctic, frozen soil called permafrost has locked away bacteria, viruses, and microorganisms for thousands of years. As climate change thaws that permafrost, scientists warn about what could be released.</p>
+  </div>
+  <div class="hero-fallback" id="fb_art13_hero">
+    <span style="font-size:2rem">📷</span>
+    <span>A thermokarst lake in Siberia — formed when permafrost thaws and the ground collapses, releasing ancient organic matter that has been frozen for thousands of years</span>
+    <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+  </div>
+</div>
+<div class="intro-strip"><div class="intro-num">13</div><div class="intro-text">Anchor Article · ~25 min read · Sources: NASA · NIH/PMC Peer-Reviewed Research</div></div>
+<div class="article-wrap">
+<div class="key-terms"><div class="key-terms-title">📖 Key Terms to Know</div><dl class="terms-grid"><div class="term-item"><dt>Permafrost</dt><dd>Soil or rock frozen continuously for at least two years — in some Arctic areas, frozen for tens of thousands of years. Covers 25% of Northern Hemisphere land.</dd></div><div class="term-item"><dt>Pathogen</dt><dd>A microorganism — bacterium, virus, fungus, or parasite — that can cause disease in humans, animals, or plants.</dd></div><div class="term-item"><dt>Anthrax (Bacillus anthracis)</dt><dd>A disease caused by bacteria that form extremely durable spores. Viable anthrax spores have been found in permafrost after thousands of years frozen.</dd></div><div class="term-item"><dt>Zoonotic Disease</dt><dd>A disease that can spread between animals and humans. Many of the pathogens of concern in thawing permafrost are zoonotic.</dd></div><div class="term-item"><dt>Carbon Feedback</dt><dd>The process where thawing permafrost releases stored CO2 and methane, causing more warming, which causes more thawing — a dangerous self-amplifying cycle.</dd></div><div class="term-item"><dt>Active Layer</dt><dd>The top layer of soil in permafrost regions that freezes in winter and thaws in summer. As climate warms, this layer is getting deeper each year.</dd></div></dl></div>
+<div class="article-body">
+<p>In the summer of 2016, a 12-year-old boy in Siberia died from anthrax — a disease that hadn't appeared in the region for 75 years. An unusual heat wave had thawed the surrounding permafrost, exposing the long-frozen carcass of a reindeer that had died of anthrax in the 1940s. The thawing body released anthrax spores that had survived, dormant and intact, for 75 years in the frozen ground. More than 2,300 reindeer died in the outbreak, and dozens of nomadic herders required hospitalization. This was not science fiction — it was a preview of a threat that scientists are increasingly concerned about.</p>
+<h2>🌨️ What Is Permafrost and Why Does It Matter?</h2>
+<p>Permafrost is ground that has remained frozen for at least two consecutive years — and in many Arctic regions, frozen for thousands to hundreds of thousands of years. It covers approximately <span class="hl-g">25% of all Northern Hemisphere land</span>, primarily in Russia, Canada, Alaska, and Greenland. Within this frozen ground, preserved by temperatures rarely exceeding -2°C, are organic materials: plant matter, animal remains, and microorganisms that were alive when they froze — some during or even before the last Ice Age. NASA research highlights that thawing permafrost also releases enormous amounts of CO2 and methane, potentially creating a dangerous feedback loop: warming causes permafrost thaw, which releases greenhouse gases, which causes more warming.</p>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Yedoma_cliff_Duvanny_Yar.jpg" alt="A permafrost cliff face showing soil layers frozen for thousands of years — as these thaw, they release stored carbon and potentially ancient pathogens"
+         onerror="this.style.display='none';document.getElementById('fb_art13_img1').style.display='flex';">
+    <div class="photo-fallback" id="fb_art13_img1">
+      <span>📷 A permafrost cliff face showing soil layers frozen for thousands of years — as these thaw, they release stored carbon and potentially ancient pathogens</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (CC BY-SA)</span>
+      <p>A permafrost cliff face showing soil layers frozen for thousands of years — as these thaw, they release stored carbon and potentially ancient pathogens</p>
+    </div>
+      <div class="think-prompt">
+        <span class="think-label">🔎 Think About It!</span>
+        <p>Look at this image of permafrost layers exposed in a cliff face. How does this connect to the guiding question: How does thawing permafrost affect the natural world and people? Consider both the greenhouse gases being released AND the possibility of ancient microbes thawing along with the soil.</p>
+      </div>
+  </div>
+
+  <div class="data-box">
+    <div class="data-box-title">📊 PERMAFROST — KEY FACTS</div>
+    <div class="data-box-sub">Sources: NASA · NIH/PMC Research · IPCC</div>
+    <div class="stat-grid"><div class="stat-card"><span class="stat-num" style="color:var(--cyan)">25%</span><span class="stat-lbl">Of Northern Hemisphere land surface is permafrost</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--orange)">1.5T tons</span><span class="stat-lbl">Carbon stored in permafrost — more than in all forests combined</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--green)">4°C</span><span class="stat-lbl">Arctic warming over 50 years — twice the global average rate</span></div>
+<div class="stat-card"><span class="stat-num" style="color:var(--purple)">40%</span><span class="stat-lbl">Of near-surface permafrost projected to thaw by 2100</span></div>
+</div>
+  </div>
+
+  <div class="photo-block ">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Methane_bubbles_in_Abraham_Lake.jpg" alt="Methane bubbles trapped in frozen lake ice — as permafrost thaws, decomposing organic matter releases methane, a greenhouse gas 80x more potent than CO2"
+         onerror="this.style.display='none';document.getElementById('fb_art13_img2').style.display='flex';">
+    <div class="photo-fallback" id="fb_art13_img2">
+      <span>📷 Methane bubbles trapped in frozen lake ice — as permafrost thaws, decomposing organic matter releases methane, a greenhouse gas 80x more potent than CO2</span>
+      <span style="font-size:11px">Credit: Wikimedia Commons (CC BY-SA)</span>
+    </div>
+    <div class="photo-caption">
+      <span class="photo-credit">Photo Credit · Wikimedia Commons (CC BY-SA)</span>
+      <p>Methane bubbles trapped in frozen lake ice — as permafrost thaws, decomposing organic matter releases methane, a greenhouse gas 80x more potent than CO2</p>
+    </div>
+  </div>
+<h2>🦠 What Could Be Released?</h2>
+<p>Scientific reviews in peer-reviewed journals confirm that thawing permafrost may release bacteria, ancient viruses, fungi, and parasites frozen for thousands of years. Research has documented that anthrax spores can survive in permafrost for centuries and remain infectious when thawed. In 2014, French scientists revived a giant virus (Pithovirus sibericum) frozen in Siberian permafrost for over <span class="hl-o">30,000 years</span> — and it was still capable of infecting organisms. While that particular virus posed no risk to humans, the discovery raised serious scientific concerns about what else might be preserved in the permafrost, waiting to be released by warming temperatures.</p>
+
+  <div class="pull-quote">
+    <blockquote>"As permafrost thaws, microbes preserved for thousands of years could potentially reenter ecosystems and human populations that have never encountered them — and thus have no immunity against them."</blockquote>
+    <cite>— Adapted from NIH/PMC peer-reviewed research on permafrost pathogens</cite>
+  </div>
+<h2>🌍 Is This Natural or Human-Made?</h2>
+<p>This crisis is <span class="hl-o">both</span>. Permafrost has always thawed and refrozen with natural climate cycles. But the current rate of permafrost thaw is far beyond what any natural cycle would produce. Human-caused climate change — primarily from burning fossil fuels — is responsible for the Arctic warming at twice the global average rate. Without human-caused warming, today's permafrost would not be thawing at the speed or scale we are witnessing.</p>
+</div>
+
+  <div class="sol-wrap">
+    <h2>💡 What Can Be Done?</h2>
+    <div class="sol-grid">
+      <div class="sol-card global"><span class="sol-tag">🌎 Big Picture / Global Efforts</span><p>Reducing greenhouse gas emissions is the most important solution — the only way to slow the warming driving permafrost thaw. Scientists in Russia, Canada, and Alaska actively monitor permafrost and test for ancient pathogens. Global disease surveillance networks are being upgraded to detect unusual outbreaks. International research collaborations study what remains frozen before it thaws.</p></div>
+      <div class="sol-card local"><span class="sol-tag">🏠 Small Scale / What YOU Can Do</span><p>Climate action that reduces greenhouse gas emissions directly addresses the root cause of permafrost thaw. Staying informed and taking public health seriously supports the broader response. Support scientific research funding — understanding permafrost pathogens requires sustained investment. Ensuring broad vaccination coverage helps communities stay resilient against potential novel pathogens.</p></div>
+    </div>
+  </div>
+<div class="sources-box"><div class="sources-title">📚 Sources &amp; Further Reading</div><ul class="sources-list"><li>NASA: <em>Thawing Permafrost Could Leach Microbes and Chemicals into Environment</em> — <a href="https://www.nasa.gov/earth-and-climate/thawing-permafrost-could-leach-microbes-chemicals-into-environment/" target="_blank">nasa.gov</a></li><li>NIH/PMC: <em>Permafrost Immunity — Review of ancient pathogen risks</em> — <a href="https://www.ncbi.nlm.nih.gov/pmc/" target="_blank">ncbi.nlm.nih.gov/pmc/</a></li><li>NIH/NCBI: <em>Arctic Anthrax and Permafrost Survival of Spores</em> — <a href="https://www.ncbi.nlm.nih.gov" target="_blank">ncbi.nlm.nih.gov</a></li><li>Alempic, J.M. et al. (2023). "An update on eukaryotic viruses revived from ancient permafrost." <em>Viruses</em>, 15(2), 564.</li></ul></div>
+</div>
+
+<footer class="site-footer">
+  <img src="data:image/png;base64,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" alt="NAT-E-GEO ZINE" style="height:50px;width:auto;margin-bottom:10px;">
+  <p>Planet Earth: The Climate Crisis · Research Edition · All content sourced from NOAA, NASA, EPA, UNICEF, USGS, UNESCO, WWF, NIH/PMC, and The Ocean Cleanup — verified scientific and governmental sources.</p>
+</footer>
+</body>
+</html>
